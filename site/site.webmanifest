@@ -1,0 +1,16 @@
+{
+  "name": "Yao Weng",
+  "short_name": "YW",
+  "description": "Yao Weng — founding engineer and product builder.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1efe7",
+  "theme_color": "#f1efe7",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+.DS_Store
+dist/
+.env
+.env.*
+!.env.example
+
+# Terraform state can contain the Bunny Storage password.
+infra/bunny/.terraform/
+infra/bunny/*.tfstate
+infra/bunny/*.tfstate.*
+infra/bunny/*.tfvars
+!infra/bunny/example.tfvars
+crash.log

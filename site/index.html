@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f1efe7">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Yao Weng is a founding engineer, former game developer, and compulsive toolmaker in Cape Town.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Yao Weng — Founding engineer">
+    <meta property="og:description" content="AI systems, product engineering, games, and useful little tools.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Yao Weng — Founding engineer">
+    <meta name="twitter:description" content="AI systems, product engineering, games, and useful little tools.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script>
+      try {
+        const saved = localStorage.getItem('yw-theme');
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+      } catch (_) {}
+    </script>
+    <script src="/assets/main.js" type="module"></script>
+    <title>Yao Weng — Founding engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="page-shell">
+      <header class="site-header" data-reveal>
+        <a class="wordmark" href="#top" aria-label="Yao Weng, home">
+          <span class="wordmark-mark" aria-hidden="true">YW</span>
+          <span class="wordmark-text">Yao Weng</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#principles">Principles</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z"></path>
+            </svg>
+          </button>
+          <a class="button button-small" href="mailto:yao.weng25@outlook.com">Let’s talk</a>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow" data-reveal>
+              <span class="status-dot" aria-hidden="true"></span>
+              Founding engineer · Compulsive toolmaker · Cape Town
+            </p>
+            <h1 id="hero-title" data-reveal data-delay="1">
+              I make complex systems <em>feel obvious.</em>
+            </h1>
+            <p class="hero-intro" data-reveal data-delay="2">
+              I’m Yao—a founding engineer and former game developer. I build AI systems, product interfaces, and small utilities that turn awkward work into one clear next move.
+            </p>
+            <div class="hero-actions" data-reveal data-delay="3">
+              <a class="button" href="#work">
+                Explore my work
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"></path></svg>
+              </a>
+              <a class="text-link" href="https://github.com/kalmilon" rel="me noopener" target="_blank">
+                GitHub
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-system" data-reveal data-delay="2" aria-label="A visual map showing a complex problem becoming a clear product">
+            <div class="system-topline">
+              <div>
+                <span class="system-label">SYSTEM / 01</span>
+                <strong>From noise to signal</strong>
+              </div>
+              <span class="live-pill"><i aria-hidden="true"></i> Live</span>
+            </div>
+
+            <div class="system-canvas" aria-hidden="true">
+              <svg class="system-lines" viewBox="0 0 620 400" preserveAspectRatio="none">
+                <path class="path-muted" d="M65 91 C170 91 156 198 265 198 S392 308 552 308"></path>
+                <path class="path-bright" d="M65 91 C170 91 156 198 265 198 S392 308 552 308"></path>
+                <path class="path-muted" d="M65 308 C170 308 166 198 265 198"></path>
+                <path class="path-muted" d="M265 198 C382 198 398 91 552 91"></path>
+              </svg>
+              <div class="system-node node-a"><span>01</span><strong>Observe</strong></div>
+              <div class="system-node node-b"><span>02</span><strong>Model</strong></div>
+              <div class="system-node node-c"><span>03</span><strong>Build</strong></div>
+              <div class="system-node node-d"><span>04</span><strong>Ship</strong></div>
+              <div class="system-core">
+                <span class="core-ring"></span>
+                <span class="core-ring core-ring-two"></span>
+                <strong>Judgement</strong>
+              </div>
+            </div>
+
+            <div class="system-footer">
+              <span>Mess, understood</span>
+              <span class="system-progress"><i></i></span>
+              <span>Product, shipped</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>AI systems</span><i>✦</i><span>Local-first tools</span><i>✦</i><span>Game systems</span><i>✦</i><span>Reverse engineering</span><i>✦</i>
+            <span>AI systems</span><i>✦</i><span>Local-first tools</span><i>✦</i><span>Game systems</span><i>✦</i><span>Reverse engineering</span><i>✦</i>
+          </div>
+        </div>
+
+        <section class="section work-section" id="work" aria-labelledby="work-title">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="eyebrow">Selected work</p>
+              <h2 id="work-title">From company-scale systems to one-purpose tools.</h2>
+            </div>
+            <p>I tend to work end to end: understand the domain, model it, build the interface, and stay until it survives real use.</p>
+          </div>
+
+          <div class="work-grid">
+            <article class="project-card project-featured" data-reveal>
+              <div class="project-copy">
+                <div class="project-meta">
+                  <span>01 / AI infrastructure</span>
+                  <span>MindFront</span>
+                </div>
+                <h3>SynthGrid</h3>
+                <p>An org-wide AI appliance that works across the systems a business already depends on. I build across its core, integrations, approval flows, and web product—with human judgement kept firmly in command.</p>
+                <ul class="tag-list" aria-label="Project disciplines">
+                  <li>AI systems</li>
+                  <li>Architecture</li>
+                  <li>Product</li>
+                </ul>
+                <a class="card-link" href="https://mindfront.ai/synthgrid" target="_blank" rel="noopener">
+                  See SynthGrid <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <div class="project-visual visual-grid" aria-hidden="true">
+                <div class="grid-orbit orbit-one"></div>
+                <div class="grid-orbit orbit-two"></div>
+                <div class="grid-orbit orbit-three"></div>
+                <div class="grid-core">S</div>
+                <span class="grid-label label-one">Context</span>
+                <span class="grid-label label-two">Action</span>
+                <span class="grid-label label-three">Memory</span>
+              </div>
+            </article>
+
+            <article class="project-card project-compact project-coral" data-reveal data-delay="1">
+              <div class="project-meta">
+                <span>02 / Game + launch systems</span>
+                <span>Fingerbox</span>
+              </div>
+              <div class="compact-visual" aria-hidden="true">
+                <div class="window-chrome"><i></i><i></i><i></i></div>
+                <div class="interface-row row-one"><span></span><b></b></div>
+                <div class="interface-row row-two"><span></span><b></b></div>
+                <div class="interface-row row-three"><span></span><b></b></div>
+                <div class="interface-cursor">↗</div>
+              </div>
+              <div class="project-copy">
+                <h3>A game around the game</h3>
+                <p>For a surreal indie title, I built the operating layer around launch: gameplay decision maps, creator research, web experiments, and tools that turn evidence into the next move.</p>
+                <ul class="tag-list" aria-label="Project disciplines">
+                  <li>Game strategy</li>
+                  <li>Research</li>
+                  <li>Web</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="project-card project-compact project-blue" data-reveal data-delay="2">
+              <div class="project-meta">
+                <span>03 / The workshop</span>
+                <span>Always ongoing</span>
+              </div>
+              <div class="compact-visual visual-terminal" aria-hidden="true">
+                <span class="terminal-prompt">yao@workshop ~</span>
+                <span class="terminal-line"><b>→</b> search every voice memo</span>
+                <span class="terminal-line"><b>→</b> research without a cloud bill</span>
+                <span class="terminal-line"><b>→</b> make the Pi earn its shelf space <i></i></span>
+              </div>
+              <div class="project-copy">
+                <h3>The useful little things</h3>
+                <p>A growing shelf of CLIs for local transcription, social research, marketplace search, music, maps, Discord voice, and whatever annoyed me most recently.</p>
+                <a class="card-link" href="https://github.com/kalmilon" target="_blank" rel="noopener">
+                  Browse GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section about-section" id="about" aria-labelledby="about-title">
+          <div class="about-number" aria-hidden="true">02</div>
+          <div class="about-copy" data-reveal>
+            <p class="eyebrow">About</p>
+            <h2 id="about-title">I learned by making things that had to work.</h2>
+            <div class="about-columns">
+              <p>The trail runs from F# koans and game development to enterprise AI, reverse-engineered APIs, local transcription, and Raspberry Pis with actual jobs. The subject changes; the instinct to understand the whole mechanism does not.</p>
+              <p>Today I’m a founding engineer at MindFront. I move between architecture, product, interface, integrations, and operations—whatever helps the team turn a difficult system into something dependable and clear.</p>
+            </div>
+          </div>
+
+          <aside class="now-card" data-reveal data-delay="1">
+            <div class="now-card-head">
+              <span>Now / 2026</span>
+              <span class="rotating-mark" aria-hidden="true">✳</span>
+            </div>
+            <dl>
+              <div>
+                <dt>Building</dt>
+                <dd>MindFront, end to end</dd>
+              </div>
+              <div>
+                <dt>Thinking about</dt>
+                <dd>Human judgement as a product primitive</dd>
+              </div>
+              <div>
+                <dt>Usually</dt>
+                <dd>Turning an annoyance into a CLI</dd>
+              </div>
+            </dl>
+          </aside>
+        </section>
+
+        <section class="section principles-section" id="principles" aria-labelledby="principles-title">
+          <div class="section-heading compact-heading" data-reveal>
+            <div>
+              <p class="eyebrow">Working principles</p>
+              <h2 id="principles-title">How I approach the work.</h2>
+            </div>
+          </div>
+
+          <ol class="principles-list">
+            <li data-reveal>
+              <span class="principle-index">01</span>
+              <h3>Solve the actual problem</h3>
+              <p>Understand the system, constraints, edge cases, and people. Build the application the problem needs—not a framework for an imaginary future.</p>
+              <span class="principle-mark" aria-hidden="true">↘</span>
+            </li>
+            <li data-reveal>
+              <span class="principle-index">02</span>
+              <h3>Keep people in command</h3>
+              <p>Automate the mechanical work. Preserve context, taste, approval, and the hard no for the human who carries the responsibility.</p>
+              <span class="principle-mark" aria-hidden="true">◎</span>
+            </li>
+            <li data-reveal>
+              <span class="principle-index">03</span>
+              <h3>Own the whole loop</h3>
+              <p>The work is not done at the demo. Reliability, feedback, recovery, operations, and learning are all part of what was promised.</p>
+              <span class="principle-mark" aria-hidden="true">↻</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="contact-section" id="contact" aria-labelledby="contact-title">
+          <p class="eyebrow" data-reveal>Bring me something messy and worth solving.</p>
+          <h2 id="contact-title" data-reveal data-delay="1">Let’s make it<br><em>useful.</em></h2>
+          <a class="contact-link" href="mailto:yao.weng25@outlook.com" data-reveal data-delay="2">
+            <span>yao.weng25@outlook.com</span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>© <span data-current-year>2026</span> Yao Weng</p>
+        <p>Designed in Cape Town · Delivered at the edge</p>
+        <div class="footer-links">
+          <a href="https://github.com/kalmilon" rel="me noopener" target="_blank">GitHub ↗</a>
+          <a href="https://za.linkedin.com/in/yao-weng-0089a4294" rel="me noopener" target="_blank">LinkedIn ↗</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
