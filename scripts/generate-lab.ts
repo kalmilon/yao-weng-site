@@ -340,7 +340,7 @@ function renderAbout() {
           </div>
         </div>
         <figure class="about-photo reveal">
-          <img src="/assets/private-review/suit-profile.webp" alt="Yao Weng in a blue suit, photographed outdoors" width="360" height="540" loading="lazy">
+          <img src="/assets/portrait.webp" alt="Yao Weng in a blue suit, standing outdoors" width="360" height="540" loading="lazy">
           <figcaption>Cape Town · systems, products, games, tools</figcaption>
         </figure>
         <div class="timeline reveal">
@@ -571,7 +571,12 @@ function renderHomepage() {
 </html>`;
 }
 
-function renderConcept(concept: Concept, index: number, mode: 'proposal' | 'site' = 'proposal') {
+function renderConcept(
+  concept: Concept,
+  index: number,
+  mode: 'proposal' | 'site' = 'proposal',
+  photoSrc = `/assets/private-review/${concept.photo}`,
+) {
   const isSite = mode === 'site';
   const description = isSite
     ? 'Yao Weng is a founding engineer at MindFront in Cape Town. He builds AI systems, games, integrations, and small tools.'
@@ -626,7 +631,7 @@ function renderConcept(concept: Concept, index: number, mode: 'proposal' | 'site
           </div>
           <figure class="hero-visual reveal">
             <div class="photo-frame">
-              <img src="/assets/private-review/${concept.photo}" alt="${concept.photoAlt}" width="720" height="960" fetchpriority="high">
+              <img src="${photoSrc}" alt="${concept.photoAlt}" width="720" height="960" fetchpriority="high">
               <span class="photo-code">YW / CPT / 2026</span>
             </div>
             <figcaption>${figureCaption}</figcaption>
@@ -860,8 +865,12 @@ export async function generateLab(outputDir: string) {
 
   for (const [index, concept] of concepts.entries()) {
     const directory = `${outputDir}/proposals/${concept.slug}`;
+    const privatePhotoSrc = `/assets/private-review/${concept.photo}`;
+    const photoSrc = await Bun.file(`${outputDir}${privatePhotoSrc}`).exists()
+      ? privatePhotoSrc
+      : '/assets/portrait.webp';
     await $`mkdir -p ${directory}`.quiet();
-    await Bun.write(`${directory}/index.html`, renderConcept(concept, index));
+    await Bun.write(`${directory}/index.html`, renderConcept(concept, index, 'proposal', photoSrc));
   }
 
   for (const article of articles) {
