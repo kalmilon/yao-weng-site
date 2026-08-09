@@ -169,10 +169,23 @@ async function verifyCdn(rawUrl: string) {
 
 async function main() {
   await build();
-  const files = await collectFiles(outputDir);
+  const buildFiles = await collectFiles(outputDir);
+  const excludedFiles = buildFiles.filter((file) =>
+    file.relativePath.startsWith('assets/private-review/') ||
+    file.relativePath.startsWith('proposals/'),
+  );
+  const files = buildFiles.filter((file) => !excludedFiles.includes(file));
   const totalBytes = files.reduce((sum, file) => sum + Bun.file(file.absolutePath).size, 0);
 
+  for (const file of files.filter((item) => item.relativePath.endsWith('.html'))) {
+    const html = await Bun.file(file.absolutePath).text();
+    if (html.includes('/assets/private-review/') || html.includes('/proposals/')) {
+      throw new Error(`Production page ${file.relativePath} links to private review material.`);
+    }
+  }
+
   console.log(`${dryRun ? 'Dry run' : 'Deploying'}: ${files.length} files (${formatBytes(totalBytes)})`);
+  console.log(`Excluded ${excludedFiles.length} private review file(s) from the production upload.`);
 
   if (dryRun) {
     files.forEach((file) => console.log(`  • ${file.relativePath}`));

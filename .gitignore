@@ -11,3 +11,7 @@ infra/bunny/*.tfstate.*
 infra/bunny/*.tfvars
 !infra/bunny/example.tfvars
 crash.log
+
+# The design lab uses a private, local-only photo shortlist. Move only the
+# approved final images into a tracked public asset directory at sign-off.
+site/assets/private-review/

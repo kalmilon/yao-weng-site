@@ -1,5 +1,5 @@
 site_name      = "yaoweng"
-primary_region = "ZA"
+primary_region = "JH"
 
 # Add replication only if the extra durability is worth the additional storage cost.
 replication_regions = []

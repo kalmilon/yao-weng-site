@@ -7,7 +7,7 @@ locals {
     SG  = "sg.storage.bunnycdn.com"
     SE  = "se.storage.bunnycdn.com"
     BR  = "br.storage.bunnycdn.com"
-    ZA  = "jh.storage.bunnycdn.com"
+    JH  = "jh.storage.bunnycdn.com"
     SYD = "syd.storage.bunnycdn.com"
   }
 }

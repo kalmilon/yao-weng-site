@@ -1,4 +1,5 @@
 import { $ } from 'bun';
+import { generateLab } from './generate-lab';
 
 const root = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 const sourceDir = `${root}/site`;
@@ -12,6 +13,7 @@ export async function build() {
   await $`rm -rf ${outputDir}`.quiet();
   await $`mkdir -p ${outputDir}`.quiet();
   await $`cp -R ${sourceDir}/. ${outputDir}`.quiet();
+  await generateLab(outputDir);
 
   return outputDir;
 }

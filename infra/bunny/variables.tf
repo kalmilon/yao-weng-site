@@ -10,12 +10,12 @@ variable "site_name" {
 }
 
 variable "primary_region" {
-  description = "Bunny Storage primary region. ZA is Johannesburg."
+  description = "Bunny Storage primary region. JH is Johannesburg."
   type        = string
-  default     = "ZA"
+  default     = "JH"
 
   validation {
-    condition     = contains(["DE", "UK", "NY", "LA", "SG", "SE", "BR", "ZA", "SYD"], var.primary_region)
+    condition     = contains(["DE", "UK", "NY", "LA", "SG", "SE", "BR", "JH", "SYD"], var.primary_region)
     error_message = "Choose a supported Bunny Standard Storage region."
   }
 }

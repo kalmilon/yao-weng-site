@@ -2,10 +2,10 @@
 
 This Terraform configuration creates two resources:
 
-1. A Standard Bunny Storage Zone, with Johannesburg (`ZA`) as the default primary region.
+1. A Standard Bunny Storage Zone, with Johannesburg (`JH`) as the default primary region.
 2. A Standard Pull Zone connected directly to that storage.
 
-It does not manage a custom domain because the domain has not been chosen yet.
+It does not manage DNS or certificates. The live `yaoweng.me` and `www.yaoweng.me` hostnames are configured in Namecheap and Bunny outside Terraform.
 
 ## Apply
 
@@ -33,6 +33,6 @@ After `terraform apply`, authenticate GitHub CLI and run this from the repositor
 
 That script reads the Terraform outputs, stores credentials as GitHub Actions secrets, stores non-secret identifiers as repository variables, and enables deploys from `main`.
 
-## Custom domain later
+## Custom domains
 
-In Bunny, open the Pull Zone, choose **Hostnames**, add the domain, create the requested CNAME at the DNS provider, and enable the free SSL certificate. Keep the default `*.b-cdn.net` hostname until DNS and HTTPS are confirmed.
+The Pull Zone keeps its default `yaoweng.b-cdn.net` hostname as the stable DNS target. Namecheap uses an apex ALIAS and a `www` CNAME to that target. Bunny has free certificates and Force SSL enabled for both public hostnames.

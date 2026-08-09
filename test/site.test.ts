@@ -42,7 +42,10 @@ test('local asset references resolve inside the build', async () => {
     for (const reference of references) {
       const cleanPath = reference.split(/[?#]/)[0];
       if (cleanPath === '/') continue;
-      const localPath = `${outputDir}/${cleanPath.replace(/^\//, '')}`;
+      const relativePath = cleanPath.replace(/^\//, '');
+      const localPath = cleanPath.endsWith('/')
+        ? `${outputDir}/${relativePath}index.html`
+        : `${outputDir}/${relativePath}`;
       expect(
         await Bun.file(localPath).exists(),
         `${reference} in ${fileName(htmlFile)} does not resolve`,
@@ -51,21 +54,27 @@ test('local asset references resolve inside the build', async () => {
   }
 });
 
-test('homepage anchors and external-link safety are valid', async () => {
-  const html = await Bun.file(`${outputDir}/index.html`).text();
-  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
-  const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+test('page anchors and external-link safety are valid', async () => {
+  const htmlFiles = (await allFiles(outputDir)).filter((file) => file.endsWith('.html'));
 
-  for (const anchor of anchors) expect(ids.has(anchor), `Missing target for #${anchor}`).toBe(true);
+  for (const htmlFile of htmlFiles) {
+    const html = await Bun.file(htmlFile).text();
+    const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
+    const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
 
-  const externalAnchors = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map((match) => match[0]);
-  for (const anchor of externalAnchors) {
-    expect(anchor, `External link is missing noopener: ${anchor}`).toMatch(/\brel="[^"]*\bnoopener\b[^"]*"/);
+    for (const anchor of anchors) {
+      expect(ids.has(anchor), `Missing target for #${anchor} in ${fileName(htmlFile)}`).toBe(true);
+    }
+
+    const externalAnchors = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map((match) => match[0]);
+    for (const anchor of externalAnchors) {
+      expect(anchor, `External link is missing noopener: ${anchor}`).toMatch(/\brel="[^"]*\bnoopener\b[^"]*"/);
+    }
+
+    expect(html).toMatch(/<html lang="en"/);
+    expect(html).toMatch(/<main(?:\s|>)/);
+    expect(html).toMatch(/<h1[^>]*>/);
   }
-
-  expect(html).toMatch(/<html lang="en"/);
-  expect(html).toMatch(/<main id="main">/);
-  expect(html).toMatch(/<h1[^>]*>/);
 });
 
 test('manifest is valid and build remains lightweight', async () => {
@@ -76,5 +85,33 @@ test('manifest is valid and build remains lightweight', async () => {
   const files = await allFiles(outputDir);
   const sizes = files.map((file) => Bun.file(file).size);
   const totalBytes = sizes.reduce((sum, size) => sum + size, 0);
-  expect(totalBytes, `Build is ${totalBytes} bytes; expected less than 180 KiB`).toBeLessThan(180 * 1024);
+  expect(totalBytes, `Build is ${totalBytes} bytes; expected less than 3 MiB`).toBeLessThan(3 * 1024 * 1024);
+});
+
+test('design lab contains ten proposals and three complete essays', async () => {
+  const proposalIndex = await Bun.file(`${outputDir}/proposals/index.html`).text();
+  const proposalLinks = [...proposalIndex.matchAll(/href="\/proposals\/([^/]+)\/"/g)];
+  expect(new Set(proposalLinks.map((match) => match[1])).size).toBe(10);
+
+  for (const slug of ['game-around-the-game', 'human-judgement', 'useful-little-things']) {
+    const article = Bun.file(`${outputDir}/writing/${slug}/index.html`);
+    expect(await article.exists(), `${slug} article should exist`).toBe(true);
+    expect((await article.text()).split(/\s+/).length).toBeGreaterThan(450);
+  }
+});
+
+test('the compact Signal Editorial page is the production homepage', async () => {
+  const html = await Bun.file(`${outputDir}/index.html`).text();
+  expect(html).toContain('class="one-page"');
+  expect(html).toContain('I build software <em>from the core system to the screen.</em>');
+  expect(html).toContain('Most of my time goes into SynthGrid');
+  expect(html.indexOf('class="one-project one-synth')).toBeLessThan(html.indexOf('class="one-project one-fingerbox'));
+  expect(html).toContain('<li>Core platform</li>');
+  expect(html).toContain('<li>Operations</li>');
+  expect(html).toContain('<link rel="canonical" href="https://yaoweng.me/">');
+  expect(html).toContain('src="/assets/portrait.webp"');
+  expect(html).not.toContain('/assets/private-review/');
+  expect(html).not.toContain('class="review-bar"');
+  expect(html).not.toContain('Private design lab');
+  expect(html).not.toContain('name="robots" content="noindex');
 });

@@ -21,5 +21,5 @@ output "pull_zone_id" {
 
 output "cdn_url" {
   description = "Default Bunny CDN URL for the site."
-  value       = "https://${bunnynet_pullzone.site.cdn_domain}"
+  value       = "https://${bunnynet_pullzone.site.name}.b-cdn.net"
 }
