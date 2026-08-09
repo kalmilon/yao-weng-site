@@ -22,7 +22,6 @@ test('build contains the required static-site files', async () => {
     '404.html',
     'assets/styles.css',
     'assets/main.js',
-    'assets/social-card.jpg',
     '554c3d74924b4cea86066a08cf075b06.txt',
     'favicon.svg',
     'robots.txt',
@@ -33,6 +32,9 @@ test('build contains the required static-site files', async () => {
     expect(await file.exists(), `${relativePath} should be a file`).toBe(true);
     expect(file.size, `${relativePath} should not be empty`).toBeGreaterThan(0);
   }
+
+  expect(await Bun.file(`${outputDir}/assets/portrait.webp`).exists()).toBe(false);
+  expect(await Bun.file(`${outputDir}/assets/social-card.jpg`).exists()).toBe(false);
 });
 
 test('local asset references resolve inside the build', async () => {
@@ -112,7 +114,7 @@ test('the compact Signal Editorial page is the production homepage', async () =>
   expect(html).toContain('<li>Core platform</li>');
   expect(html).toContain('<li>Operations</li>');
   expect(html).toContain('<link rel="canonical" href="https://yaoweng.me/">');
-  expect(html).toContain('src="/assets/portrait.webp"');
+  expect(html).toContain('class="one-identity reveal"');
   expect(html).not.toContain('/assets/private-review/');
   expect(html).not.toContain('class="review-bar"');
   expect(html).not.toContain('Private design lab');
@@ -137,10 +139,10 @@ test('homepage exposes complete identity and sharing metadata', async () => {
   expect(html).toContain('<title>Yao Weng — Founding Engineer &amp; AI Systems Builder</title>');
   expect(html).toContain('name="robots" content="index, follow, max-image-preview:large');
   expect(html).toContain('property="og:site_name" content="Yao Weng"');
-  expect(html).toContain('property="og:image" content="https://yaoweng.me/assets/social-card.jpg"');
-  expect(html).toContain('property="og:image:width" content="1200"');
-  expect(html).toContain('property="og:image:height" content="630"');
-  expect(html).toContain('name="twitter:card" content="summary_large_image"');
+  expect(html).toContain('name="twitter:card" content="summary"');
+  expect(html).not.toContain('property="og:image"');
+  expect(html).not.toContain('name="twitter:image"');
+  expect(html).not.toContain('<img');
   expect(html).not.toContain('name="keywords"');
 
   expect(website?.name).toBe('Yao Weng');
@@ -151,6 +153,8 @@ test('homepage exposes complete identity and sharing metadata', async () => {
   expect(person?.worksFor?.name).toBe('MindFront');
   expect(person?.sameAs).toContain('https://za.linkedin.com/in/yao-weng-0089a4294');
   expect(person?.sameAs).toContain('https://github.com/kalmilon');
+  expect(person?.image).toBeUndefined();
+  expect(profile?.primaryImageOfPage).toBeUndefined();
 });
 
 test('sitemap and crawler policy expose only canonical public pages', async () => {
@@ -181,11 +185,15 @@ test('essays expose article and breadcrumb structured data', async () => {
 
     expect(html).toContain('<meta property="og:type" content="article">');
     expect(html).toContain(`<link rel="canonical" href="${articleUrl}">`);
-    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(html).toContain('<meta name="twitter:card" content="summary">');
     expect(html).toContain('<time datetime="2026-08-09">9 August 2026</time>');
     expect(html).not.toContain('name="keywords"');
+    expect(html).not.toContain('property="og:image"');
+    expect(html).not.toContain('name="twitter:image"');
+    expect(html).not.toContain('<img');
     expect(article?.url).toBe(articleUrl);
     expect(article?.author?.name).toBe('Yao Weng');
+    expect(article?.image).toBeUndefined();
     expect(breadcrumbs?.itemListElement).toHaveLength(2);
   }
 });

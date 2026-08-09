@@ -13,8 +13,6 @@ type Concept = {
   intro: string;
   primaryLabel: string;
   primaryHref: string;
-  photo: string;
-  photoAlt: string;
   palette: string[];
   order: SectionName[];
 };
@@ -31,8 +29,6 @@ const concepts: Concept[] = [
     intro: 'I’m Yao Weng, a founding engineer at MindFront in Cape Town. I work across architecture, product, interfaces, integrations, and operations. I also help build games and make small tools for myself.',
     primaryLabel: 'See selected work',
     primaryHref: '#work',
-    photo: 'portrait.webp',
-    photoAlt: 'Yao Weng in a blue suit, standing outdoors',
     palette: ['#efece2', '#182018', '#d8ff62', '#f06f55'],
     order: ['work', 'writing', 'about', 'consult'],
   },
@@ -47,8 +43,6 @@ const concepts: Concept[] = [
     intro: 'Founding engineer. Product operator. Game-system builder. I map the whole mechanism, find the point of leverage, and ship the part that changes what happens next.',
     primaryLabel: 'Inspect the work',
     primaryHref: '#work',
-    photo: 'suit-profile.webp',
-    photoAlt: 'Yao Weng in a blue suit, photographed in profile outdoors',
     palette: ['#08110f', '#b7ff7a', '#69d5c0', '#dce8df'],
     order: ['work', 'about', 'writing', 'consult'],
   },
@@ -63,8 +57,6 @@ const concepts: Concept[] = [
     intro: 'I build the operating layer between a difficult problem and the person responsible for solving it—across AI infrastructure, product interfaces, games, and small tools.',
     primaryLabel: 'Selected systems',
     primaryHref: '#work',
-    photo: 'portrait.webp',
-    photoAlt: 'Yao Weng in a blue suit, standing outdoors',
     palette: ['#f5f4ef', '#0a0a0a', '#ff3b30', '#b9b8b2'],
     order: ['work', 'about', 'writing', 'consult'],
   },
@@ -79,8 +71,6 @@ const concepts: Concept[] = [
     intro: 'I move between software, story, operations, and interface—making complex systems legible without sanding off the part that makes them worth caring about.',
     primaryLabel: 'Enter the portfolio',
     primaryHref: '#work',
-    photo: 'suit-wide.webp',
-    photoAlt: 'Yao Weng in a blue suit beside the water',
     palette: ['#080808', '#f2eadc', '#c6a96b', '#6f1f20'],
     order: ['about', 'work', 'writing', 'consult'],
   },
@@ -95,8 +85,6 @@ const concepts: Concept[] = [
     intro: 'AI infrastructure. Game systems. Reverse-engineered APIs. Tiny CLIs. If the problem is awkward, under-specified, and important, I’m interested.',
     primaryLabel: 'Show me proof',
     primaryHref: '#work',
-    photo: 'studio.webp',
-    photoAlt: 'A casual portrait of Yao Weng wearing sunglasses',
     palette: ['#f4ff42', '#111111', '#ff6ca8', '#6c8cff'],
     order: ['work', 'writing', 'consult', 'about'],
   },
@@ -111,8 +99,6 @@ const concepts: Concept[] = [
     intro: 'I help teams understand difficult systems, choose the right intervention, and build it properly—from the architecture beneath the product to the last consequential interaction.',
     primaryLabel: 'Read my approach',
     primaryHref: '#about',
-    photo: 'seated.webp',
-    photoAlt: 'Yao Weng seated in a grey suit and smiling',
     palette: ['#ebe5d8', '#2c261f', '#7f5e3e', '#b8aa94'],
     order: ['about', 'work', 'writing', 'consult'],
   },
@@ -127,8 +113,6 @@ const concepts: Concept[] = [
     intro: 'I started in games and kept the useful parts: attention, feedback, consequence, pacing, and respect for the person on the other side of the machine.',
     primaryLabel: 'Start campaign',
     primaryHref: '#work',
-    photo: 'event.webp',
-    photoAlt: 'Yao Weng smiling in a light suit at an evening event',
     palette: ['#efe3c1', '#3b1017', '#e24831', '#1c4b45'],
     order: ['work', 'writing', 'about', 'consult'],
   },
@@ -143,8 +127,6 @@ const concepts: Concept[] = [
     intro: 'From Cape Town, I build products and operating systems that replace noise with a clear next move—across enterprise AI, indie games, and tools close to home.',
     primaryLabel: 'Meet the work',
     primaryHref: '#work',
-    photo: 'suit-wide.webp',
-    photoAlt: 'Yao Weng in a blue suit beside the water',
     palette: ['#dceff1', '#103f49', '#f4c472', '#ef6c55'],
     order: ['about', 'work', 'writing', 'consult'],
   },
@@ -159,8 +141,6 @@ const concepts: Concept[] = [
     intro: 'I turn tangled domains into models, interfaces, and working software. The output may be an AI platform, a launch system, or a one-purpose tool; the method stays coherent.',
     primaryLabel: 'Open the atlas',
     primaryHref: '#work',
-    photo: 'suit-profile.webp',
-    photoAlt: 'Yao Weng in a blue suit, photographed in profile outdoors',
     palette: ['#072c55', '#d8f6ff', '#44d4e6', '#ffbf5b'],
     order: ['work', 'about', 'writing', 'consult'],
   },
@@ -175,8 +155,6 @@ const concepts: Concept[] = [
     intro: 'Through Argonotics, I help small teams and serious operators diagnose messy product systems, build the missing layer, and leave with something that works without theatre.',
     primaryLabel: 'Start a conversation',
     primaryHref: '#consult',
-    photo: 'portrait.webp',
-    photoAlt: 'Yao Weng in a blue suit, standing outdoors',
     palette: ['#151515', '#f5f0e8', '#ff623d', '#d7ff63'],
     order: ['consult', 'work', 'writing', 'about'],
   },
@@ -197,9 +175,7 @@ const siteTitle = 'Yao Weng — Founding Engineer & AI Systems Builder';
 const siteTitleMarkup = 'Yao Weng — Founding Engineer &amp; AI Systems Builder';
 const siteDescription = 'Yao Weng is a founding engineer at MindFront in Cape Town, building SynthGrid across AI infrastructure, product, integrations, deployment, and operations.';
 const sitePublishedAt = '2026-08-09T14:00:00+02:00';
-const siteModifiedAt = '2026-08-09T14:30:00+02:00';
-const socialImage = `${canonicalOrigin}/assets/social-card.jpg`;
-const profileImage = `${canonicalOrigin}/assets/portrait.webp`;
+const siteModifiedAt = '2026-08-09T19:54:00+02:00';
 
 function jsonLd(data: unknown) {
   return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
@@ -211,7 +187,6 @@ function personStructuredData() {
     '@id': `${canonicalOrigin}/#yao-weng`,
     name: 'Yao Weng',
     url: `${canonicalOrigin}/`,
-    image: profileImage,
     jobTitle: 'Founding Engineer',
     description: 'Founding engineer at MindFront working across AI systems, product engineering, integrations, deployment, and operations.',
     homeLocation: {
@@ -258,12 +233,6 @@ function renderHomepageStructuredData() {
         dateModified: siteModifiedAt,
         inLanguage: 'en-ZA',
         isPartOf: { '@id': `${canonicalOrigin}/#website` },
-        primaryImageOfPage: {
-          '@type': 'ImageObject',
-          url: socialImage,
-          width: 1200,
-          height: 630,
-        },
         mainEntity: personStructuredData(),
         hasPart: articles.map((article) => ({
           '@type': 'BlogPosting',
@@ -424,10 +393,10 @@ function renderAbout() {
             <a class="social-link" href="${links.email}">Email ${arrow()}</a>
           </div>
         </div>
-        <figure class="about-photo reveal">
-          <img src="/assets/portrait.webp" alt="Yao Weng in a blue suit, standing outdoors" width="360" height="540" loading="lazy">
-          <figcaption>Cape Town · systems, products, games, tools</figcaption>
-        </figure>
+        <aside class="about-photo about-mark reveal" aria-label="Yao Weng, Cape Town engineer">
+          <strong aria-hidden="true">YW</strong>
+          <p>Cape Town · systems, products, games, tools</p>
+        </aside>
         <div class="timeline reveal">
           <article><span>Weekdays</span><h3>MindFront</h3><p>SynthGrid’s product, platform, integrations, interface, and operations.</p></article>
           <article><span>Also</span><h3>Fingerbox</h3><p>Game development, launch work, research, and an unusually strange website.</p></article>
@@ -516,17 +485,9 @@ function renderHomepage() {
     <meta property="og:title" content="${siteTitleMarkup}">
     <meta property="og:description" content="${siteDescription}">
     <meta property="og:url" content="${canonicalOrigin}/">
-    <meta property="og:image" content="${socialImage}">
-    <meta property="og:image:secure_url" content="${socialImage}">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Portrait of Yao Weng in a blue suit on a warm editorial background">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="${siteTitleMarkup}">
     <meta name="twitter:description" content="${siteDescription}">
-    <meta name="twitter:image" content="${socialImage}">
-    <meta name="twitter:image:alt" content="Portrait of Yao Weng in a blue suit on a warm editorial background">
     <link rel="canonical" href="${canonicalOrigin}/">
     <link rel="author" href="${canonicalOrigin}/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -563,12 +524,19 @@ function renderHomepage() {
             </div>
           </div>
 
-          <figure class="one-portrait reveal">
-            <div class="one-portrait-backdrop" aria-hidden="true"></div>
-            <img src="/assets/portrait.webp" alt="Yao Weng in a blue suit, standing outdoors" width="720" height="1008" fetchpriority="high">
-            <figcaption><span>Yao Weng</span><span>Cape Town · 2026</span></figcaption>
-            <div class="one-role-card"><span>Current focus</span><strong>SynthGrid</strong><small>Product + engineering</small></div>
-          </figure>
+          <aside class="one-identity reveal" aria-label="Yao Weng, founding engineer at MindFront">
+            <p>Operator profile / 2026</p>
+            <strong aria-hidden="true">YW</strong>
+            <div class="one-identity-focus">
+              <span>Current focus</span>
+              <h2>SynthGrid</h2>
+              <p>AI systems · Product · Engineering</p>
+            </div>
+            <dl>
+              <div><dt>Based</dt><dd>Cape Town</dd></div>
+              <div><dt>Mode</dt><dd>Build → ship → operate</dd></div>
+            </dl>
+          </aside>
         </section>
 
         <dl class="one-proof reveal" aria-label="At a glance">
@@ -675,7 +643,6 @@ function renderConcept(
   concept: Concept,
   index: number,
   mode: 'proposal' | 'site' = 'proposal',
-  photoSrc = `/assets/private-review/${concept.photo}`,
 ) {
   const isSite = mode === 'site';
   const description = isSite
@@ -730,8 +697,8 @@ function renderConcept(
             </div>
           </div>
           <figure class="hero-visual reveal">
-            <div class="photo-frame">
-              <img src="${photoSrc}" alt="${concept.photoAlt}" width="720" height="960" fetchpriority="high">
+            <div class="photo-frame type-frame">
+              <strong aria-hidden="true">YW</strong>
               <span class="photo-code">YW / CPT / 2026</span>
             </div>
             <figcaption>${figureCaption}</figcaption>
@@ -827,8 +794,6 @@ type Article = {
   kicker: string;
   description: string;
   readTime: string;
-  photo: string;
-  photoAlt: string;
   body: string;
 };
 
@@ -839,8 +804,6 @@ const articles: Article[] = [
     kicker: 'Field note 01 · Games / product systems',
     description: 'How I connected gameplay problems, playtest evidence, launch work, and the Fingerbox website.',
     readTime: '7 minute read',
-    photo: 'suit-wide.webp',
-    photoAlt: 'Yao Weng standing beside the water in Cape Town',
     body: `
       <p class="article-lead">While helping with Fingerbox, I kept running into the same problem: development notes, playtest reactions, launch tasks, and creator research lived in different places. A decision in one area quietly changed the others. I built tools to show those links.</p>
       <h2>Start with the player’s question</h2>
@@ -866,8 +829,6 @@ const articles: Article[] = [
     kicker: 'Field note 02 · AI systems / product',
     description: 'What an approval screen needs to show before AI changes a real system.',
     readTime: '5 minute read',
-    photo: 'portrait.webp',
-    photoAlt: 'Portrait of Yao Weng in a blue suit',
     body: `
       <p class="article-lead">If an AI system can change a customer record, send a message, or place an order, “Approve” cannot be a button beneath a vague summary. The person clicking it needs enough information to make a real decision.</p>
       <h2>Somebody still owns the outcome</h2>
@@ -890,8 +851,6 @@ const articles: Article[] = [
     kicker: 'Field note 03 · Tools / local-first software',
     description: 'Why I keep personal tools local, narrow, and easy to inspect.',
     readTime: '5 minute read',
-    photo: 'studio.webp',
-    photoAlt: 'Casual portrait of Yao Weng wearing sunglasses',
     body: `
       <p class="article-lead">Most of my personal tools start with the same thought: I should not have to do this by hand again. The useful ones solve that job and stop there.</p>
       <h2>Start close to the annoyance</h2>
@@ -922,12 +881,6 @@ function renderArticleStructuredData(article: Article) {
         mainEntityOfPage: articleUrl,
         headline: article.title,
         description: article.description,
-        image: {
-          '@type': 'ImageObject',
-          url: socialImage,
-          width: 1200,
-          height: 630,
-        },
         datePublished: sitePublishedAt,
         dateModified: siteModifiedAt,
         inLanguage: 'en-ZA',
@@ -995,19 +948,12 @@ function renderArticle(article: Article) {
     <meta property="og:title" content="${article.title} | Yao Weng">
     <meta property="og:description" content="${article.description}">
     <meta property="og:url" content="${articleUrl}">
-    <meta property="og:image" content="${socialImage}">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Portrait of Yao Weng in a blue suit on a warm editorial background">
     <meta property="article:published_time" content="${sitePublishedAt}">
     <meta property="article:modified_time" content="${siteModifiedAt}">
     <meta property="article:author" content="${canonicalOrigin}/">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="${article.title} | Yao Weng">
     <meta name="twitter:description" content="${article.description}">
-    <meta name="twitter:image" content="${socialImage}">
-    <meta name="twitter:image:alt" content="Portrait of Yao Weng in a blue suit on a warm editorial background">
     <link rel="canonical" href="${articleUrl}">
     <link rel="author" href="${canonicalOrigin}/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1031,7 +977,10 @@ function renderArticle(article: Article) {
           <p class="article-description">${article.description}</p>
           <span><time datetime="2026-08-09">9 August 2026</time> · ${article.readTime} · Yao Weng</span>
         </div>
-        <figure><img src="/assets/portrait.webp" alt="Portrait of Yao Weng in a blue suit" width="720" height="540"><figcaption>Cape Town / 2026</figcaption></figure>
+        <aside class="article-signal" aria-label="Article by Yao Weng">
+          <strong aria-hidden="true">YW</strong>
+          <span>Cape Town / Field notes / 2026</span>
+        </aside>
       </header>
       <article class="article-body">${article.body}</article>
       <aside class="article-cta">
@@ -1057,12 +1006,8 @@ export async function generateLab(outputDir: string) {
 
   for (const [index, concept] of concepts.entries()) {
     const directory = `${outputDir}/proposals/${concept.slug}`;
-    const privatePhotoSrc = `/assets/private-review/${concept.photo}`;
-    const photoSrc = await Bun.file(`${outputDir}${privatePhotoSrc}`).exists()
-      ? privatePhotoSrc
-      : '/assets/portrait.webp';
     await $`mkdir -p ${directory}`.quiet();
-    await Bun.write(`${directory}/index.html`, renderConcept(concept, index, 'proposal', photoSrc));
+    await Bun.write(`${directory}/index.html`, renderConcept(concept, index, 'proposal'));
   }
 
   for (const article of articles) {
