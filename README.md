@@ -64,6 +64,12 @@ The production hostnames are `yaoweng.me` and `www.yaoweng.me`. Namecheap points
 
 The site uses regular file paths and in-page anchors, so it does not need an SPA fallback Edge Rule. Deployments upload every built file and then purge the whole Pull Zone. Removed files are not automatically deleted from Storage; remove old files in the Storage browser if the source tree ever drops an asset.
 
+## Search and sharing
+
+The production build generates a canonical XML sitemap, crawler policy, large social preview, and Schema.org data for the site, Yao's profile, each essay, and its breadcrumbs. Production deploys also notify IndexNow after the CDN has been verified; that helps participating search engines discover changes but does not guarantee indexing or ranking.
+
+Google Search Console still requires a one-time manual domain verification. Add `yaoweng.me` as a Domain property, copy Google's TXT record into Namecheap Advanced DNS without removing the existing mail TXT record, then submit `https://yaoweng.me/sitemap.xml` and request indexing for the homepage. Search engines decide when and how a new site appears.
+
 ## Bunny references
 
 - [Account quickstart](https://bunny.net/docs/quickstart)

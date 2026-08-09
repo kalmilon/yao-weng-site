@@ -193,6 +193,91 @@ const links = {
 };
 
 const canonicalOrigin = 'https://yaoweng.me';
+const siteTitle = 'Yao Weng — Founding Engineer & AI Systems Builder';
+const siteTitleMarkup = 'Yao Weng — Founding Engineer &amp; AI Systems Builder';
+const siteDescription = 'Yao Weng is a founding engineer at MindFront in Cape Town, building SynthGrid across AI infrastructure, product, integrations, deployment, and operations.';
+const sitePublishedAt = '2026-08-09T14:00:00+02:00';
+const siteModifiedAt = '2026-08-09T14:30:00+02:00';
+const socialImage = `${canonicalOrigin}/assets/social-card.jpg`;
+const profileImage = `${canonicalOrigin}/assets/portrait.webp`;
+
+function jsonLd(data: unknown) {
+  return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
+}
+
+function personStructuredData() {
+  return {
+    '@type': 'Person',
+    '@id': `${canonicalOrigin}/#yao-weng`,
+    name: 'Yao Weng',
+    url: `${canonicalOrigin}/`,
+    image: profileImage,
+    jobTitle: 'Founding Engineer',
+    description: 'Founding engineer at MindFront working across AI systems, product engineering, integrations, deployment, and operations.',
+    homeLocation: {
+      '@type': 'Place',
+      name: 'Cape Town, South Africa',
+    },
+    worksFor: {
+      '@type': 'Organization',
+      name: 'MindFront',
+      url: 'https://mindfront.ai/',
+    },
+    sameAs: [links.linkedin, links.github],
+    knowsAbout: [
+      'AI systems',
+      'Product engineering',
+      'Software integrations',
+      'Deployment and operations',
+      'Game development',
+      'Developer tools',
+    ],
+  };
+}
+
+function renderHomepageStructuredData() {
+  return jsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${canonicalOrigin}/#website`,
+        url: `${canonicalOrigin}/`,
+        name: 'Yao Weng',
+        alternateName: ['yaoweng.me'],
+        description: siteDescription,
+        inLanguage: 'en-ZA',
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${canonicalOrigin}/#profile-page`,
+        url: `${canonicalOrigin}/`,
+        name: siteTitle,
+        description: siteDescription,
+        dateCreated: sitePublishedAt,
+        dateModified: siteModifiedAt,
+        inLanguage: 'en-ZA',
+        isPartOf: { '@id': `${canonicalOrigin}/#website` },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: socialImage,
+          width: 1200,
+          height: 630,
+        },
+        mainEntity: personStructuredData(),
+        hasPart: articles.map((article) => ({
+          '@type': 'BlogPosting',
+          '@id': `${canonicalOrigin}/writing/${article.slug}/#article`,
+          url: `${canonicalOrigin}/writing/${article.slug}/`,
+          headline: article.title,
+          description: article.description,
+          datePublished: sitePublishedAt,
+          author: { '@id': `${canonicalOrigin}/#yao-weng` },
+        })),
+      },
+    ],
+  });
+}
 
 const external = (href: string, label: string, className = '') =>
   `<a${className ? ` class="${className}"` : ''} href="${href}" target="_blank" rel="noopener">${label}<span aria-hidden="true">↗</span></a>`;
@@ -415,26 +500,41 @@ function reviewBar(concept: Concept, index: number) {
 
 function renderHomepage() {
   return `<!doctype html>
-<html lang="en">
+<html lang="en-ZA">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#eeeadf">
-    <meta name="description" content="Yao Weng is a founding engineer at MindFront in Cape Town, working across SynthGrid's platform, product, integrations, deployment, and operations.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Yao Weng — Founding engineer">
-    <meta property="og:description" content="I build software from the core system to the screen.">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Yao Weng — Founding engineer">
-    <meta name="twitter:description" content="I build software from the core system to the screen.">
+    <meta name="description" content="${siteDescription}">
+    <meta name="author" content="Yao Weng">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Yao Weng">
+    <meta property="og:locale" content="en_ZA">
+    <meta property="profile:first_name" content="Yao">
+    <meta property="profile:last_name" content="Weng">
+    <meta property="og:title" content="${siteTitleMarkup}">
+    <meta property="og:description" content="${siteDescription}">
     <meta property="og:url" content="${canonicalOrigin}/">
-    <meta property="og:image" content="${canonicalOrigin}/assets/portrait.webp">
+    <meta property="og:image" content="${socialImage}">
+    <meta property="og:image:secure_url" content="${socialImage}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Portrait of Yao Weng in a blue suit on a warm editorial background">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${siteTitleMarkup}">
+    <meta name="twitter:description" content="${siteDescription}">
+    <meta name="twitter:image" content="${socialImage}">
+    <meta name="twitter:image:alt" content="Portrait of Yao Weng in a blue suit on a warm editorial background">
     <link rel="canonical" href="${canonicalOrigin}/">
+    <link rel="author" href="${canonicalOrigin}/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="/assets/lab.css">
     <script src="/assets/lab.js" type="module"></script>
-    <title>Yao Weng — Founding engineer in Cape Town</title>
+    ${renderHomepageStructuredData()}
+    <title>${siteTitleMarkup}</title>
   </head>
   <body class="one-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -810,20 +910,111 @@ const articles: Article[] = [
   },
 ];
 
+function renderArticleStructuredData(article: Article) {
+  const articleUrl = `${canonicalOrigin}/writing/${article.slug}/`;
+  return jsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${articleUrl}#article`,
+        url: articleUrl,
+        mainEntityOfPage: articleUrl,
+        headline: article.title,
+        description: article.description,
+        image: {
+          '@type': 'ImageObject',
+          url: socialImage,
+          width: 1200,
+          height: 630,
+        },
+        datePublished: sitePublishedAt,
+        dateModified: siteModifiedAt,
+        inLanguage: 'en-ZA',
+        author: {
+          '@type': 'Person',
+          '@id': `${canonicalOrigin}/#yao-weng`,
+          name: 'Yao Weng',
+          url: `${canonicalOrigin}/`,
+        },
+        isPartOf: { '@id': `${canonicalOrigin}/#website` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${articleUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Yao Weng',
+            item: `${canonicalOrigin}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: article.title,
+          },
+        ],
+      },
+    ],
+  });
+}
+
+function renderSitemap() {
+  const lastModified = siteModifiedAt.slice(0, 10);
+  const urls = [
+    `${canonicalOrigin}/`,
+    ...articles.map((article) => `${canonicalOrigin}/writing/${article.slug}/`),
+  ];
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((url) => `  <url>
+    <loc>${url}</loc>
+    <lastmod>${lastModified}</lastmod>
+  </url>`).join('\n')}
+</urlset>
+`;
+}
+
 function renderArticle(article: Article) {
   const related = articles.filter((item) => item.slug !== article.slug);
+  const articleUrl = `${canonicalOrigin}/writing/${article.slug}/`;
   return `<!doctype html>
-<html lang="en">
+<html lang="en-ZA">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#eeeae0">
     <meta name="description" content="${article.description}">
-    <link rel="canonical" href="${canonicalOrigin}/writing/${article.slug}/">
+    <meta name="author" content="Yao Weng">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yao Weng">
+    <meta property="og:locale" content="en_ZA">
+    <meta property="og:title" content="${article.title} | Yao Weng">
+    <meta property="og:description" content="${article.description}">
+    <meta property="og:url" content="${articleUrl}">
+    <meta property="og:image" content="${socialImage}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Portrait of Yao Weng in a blue suit on a warm editorial background">
+    <meta property="article:published_time" content="${sitePublishedAt}">
+    <meta property="article:modified_time" content="${siteModifiedAt}">
+    <meta property="article:author" content="${canonicalOrigin}/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${article.title} | Yao Weng">
+    <meta name="twitter:description" content="${article.description}">
+    <meta name="twitter:image" content="${socialImage}">
+    <meta name="twitter:image:alt" content="Portrait of Yao Weng in a blue suit on a warm editorial background">
+    <link rel="canonical" href="${articleUrl}">
+    <link rel="author" href="${canonicalOrigin}/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/lab.css">
     <script src="/assets/lab.js" type="module"></script>
-    <title>${article.title} — Yao Weng</title>
+    ${renderArticleStructuredData(article)}
+    <title>${article.title} | Yao Weng</title>
   </head>
   <body class="article-page">
     <a class="skip-link" href="#article">Skip to article</a>
@@ -838,7 +1029,7 @@ function renderArticle(article: Article) {
           <p>${article.kicker}</p>
           <h1>${article.title}</h1>
           <p class="article-description">${article.description}</p>
-          <span>${article.readTime} · Yao Weng</span>
+          <span><time datetime="2026-08-09">9 August 2026</time> · ${article.readTime} · Yao Weng</span>
         </div>
         <figure><img src="/assets/portrait.webp" alt="Portrait of Yao Weng in a blue suit" width="720" height="540"><figcaption>Cape Town / 2026</figcaption></figure>
       </header>
@@ -860,6 +1051,7 @@ function renderArticle(article: Article) {
 
 export async function generateLab(outputDir: string) {
   await Bun.write(`${outputDir}/index.html`, renderHomepage());
+  await Bun.write(`${outputDir}/sitemap.xml`, renderSitemap());
   await $`mkdir -p ${outputDir}/proposals`.quiet();
   await Bun.write(`${outputDir}/proposals/index.html`, renderGallery());
 

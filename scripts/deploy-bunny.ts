@@ -15,6 +15,8 @@ const root = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 const outputDir = `${root}/dist`;
 const dryRun = Bun.argv.includes('--dry-run');
 const concurrency = 6;
+const indexNowKey = '554c3d74924b4cea86066a08cf075b06';
+const indexNowKeyFile = `${indexNowKey}.txt`;
 
 const contentTypes = new Map([
   ['.css', 'text/css; charset=utf-8'],
@@ -27,6 +29,7 @@ const contentTypes = new Map([
   ['.png', 'image/png'],
   ['.svg', 'image/svg+xml; charset=utf-8'],
   ['.txt', 'text/plain; charset=utf-8'],
+  ['.xml', 'application/xml; charset=utf-8'],
   ['.webmanifest', 'application/manifest+json; charset=utf-8'],
   ['.webp', 'image/webp'],
   ['.woff2', 'font/woff2'],
@@ -167,6 +170,35 @@ async function verifyCdn(rawUrl: string) {
   throw new Error(`CDN verification failed: ${lastError?.message ?? 'unknown error'}`);
 }
 
+async function notifyIndexNow(rawUrl: string) {
+  const siteUrl = new URL(rawUrl);
+  if (siteUrl.hostname !== 'yaoweng.me') {
+    console.log(`IndexNow skipped for non-canonical host ${siteUrl.hostname}.`);
+    return;
+  }
+
+  const sitemap = await Bun.file(`${outputDir}/sitemap.xml`).text();
+  const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  if (urlList.length === 0) throw new Error('The sitemap contains no canonical URLs.');
+
+  await requestWithRetry(
+    'https://api.indexnow.org/indexnow',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        host: siteUrl.hostname,
+        key: indexNowKey,
+        keyLocation: `${siteUrl.origin}/${indexNowKeyFile}`,
+        urlList,
+      }),
+    },
+    'IndexNow submission',
+  );
+
+  console.log(`Submitted ${urlList.length} canonical URL(s) to IndexNow.`);
+}
+
 async function main() {
   await build();
   const buildFiles = await collectFiles(outputDir);
@@ -215,6 +247,12 @@ async function main() {
   if (cdnUrl) {
     const response = await verifyCdn(cdnUrl);
     console.log(`Verified ${new URL(cdnUrl).origin} (HTTP ${response.status}).`);
+
+    try {
+      await notifyIndexNow(cdnUrl);
+    } catch (error) {
+      console.warn(`IndexNow notification skipped after deployment: ${error instanceof Error ? error.message : error}`);
+    }
   }
 }
 

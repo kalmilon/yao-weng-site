@@ -22,9 +22,12 @@ test('build contains the required static-site files', async () => {
     '404.html',
     'assets/styles.css',
     'assets/main.js',
+    'assets/social-card.jpg',
+    '554c3d74924b4cea86066a08cf075b06.txt',
     'favicon.svg',
     'robots.txt',
     'site.webmanifest',
+    'sitemap.xml',
   ]) {
     const file = Bun.file(`${outputDir}/${relativePath}`);
     expect(await file.exists(), `${relativePath} should be a file`).toBe(true);
@@ -71,7 +74,7 @@ test('page anchors and external-link safety are valid', async () => {
       expect(anchor, `External link is missing noopener: ${anchor}`).toMatch(/\brel="[^"]*\bnoopener\b[^"]*"/);
     }
 
-    expect(html).toMatch(/<html lang="en"/);
+    expect(html).toMatch(/<html lang="en(?:-[A-Z]{2})?"/);
     expect(html).toMatch(/<main(?:\s|>)/);
     expect(html).toMatch(/<h1[^>]*>/);
   }
@@ -114,4 +117,75 @@ test('the compact Signal Editorial page is the production homepage', async () =>
   expect(html).not.toContain('class="review-bar"');
   expect(html).not.toContain('Private design lab');
   expect(html).not.toContain('name="robots" content="noindex');
+});
+
+function structuredData(html: string) {
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => {
+      const value = JSON.parse(match[1]);
+      return Array.isArray(value['@graph']) ? value['@graph'] : [value];
+    });
+}
+
+test('homepage exposes complete identity and sharing metadata', async () => {
+  const html = await Bun.file(`${outputDir}/index.html`).text();
+  const graph = structuredData(html);
+  const website = graph.find((item) => item['@type'] === 'WebSite');
+  const profile = graph.find((item) => item['@type'] === 'ProfilePage');
+  const person = profile?.mainEntity;
+
+  expect(html).toContain('<title>Yao Weng — Founding Engineer &amp; AI Systems Builder</title>');
+  expect(html).toContain('name="robots" content="index, follow, max-image-preview:large');
+  expect(html).toContain('property="og:site_name" content="Yao Weng"');
+  expect(html).toContain('property="og:image" content="https://yaoweng.me/assets/social-card.jpg"');
+  expect(html).toContain('property="og:image:width" content="1200"');
+  expect(html).toContain('property="og:image:height" content="630"');
+  expect(html).toContain('name="twitter:card" content="summary_large_image"');
+  expect(html).not.toContain('name="keywords"');
+
+  expect(website?.name).toBe('Yao Weng');
+  expect(website?.url).toBe('https://yaoweng.me/');
+  expect(profile?.url).toBe('https://yaoweng.me/');
+  expect(person?.['@type']).toBe('Person');
+  expect(person?.name).toBe('Yao Weng');
+  expect(person?.worksFor?.name).toBe('MindFront');
+  expect(person?.sameAs).toContain('https://za.linkedin.com/in/yao-weng-0089a4294');
+  expect(person?.sameAs).toContain('https://github.com/kalmilon');
+});
+
+test('sitemap and crawler policy expose only canonical public pages', async () => {
+  const sitemap = await Bun.file(`${outputDir}/sitemap.xml`).text();
+  const robots = await Bun.file(`${outputDir}/robots.txt`).text();
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+
+  expect(urls).toEqual([
+    'https://yaoweng.me/',
+    'https://yaoweng.me/writing/game-around-the-game/',
+    'https://yaoweng.me/writing/human-judgement/',
+    'https://yaoweng.me/writing/useful-little-things/',
+  ]);
+  expect(new Set(urls).size).toBe(urls.length);
+  expect(sitemap).not.toContain('www.yaoweng.me');
+  expect(sitemap).not.toContain('/proposals/');
+  expect(robots).toContain('Disallow: /proposals/');
+  expect(robots).toContain('Sitemap: https://yaoweng.me/sitemap.xml');
+});
+
+test('essays expose article and breadcrumb structured data', async () => {
+  for (const slug of ['game-around-the-game', 'human-judgement', 'useful-little-things']) {
+    const articleUrl = `https://yaoweng.me/writing/${slug}/`;
+    const html = await Bun.file(`${outputDir}/writing/${slug}/index.html`).text();
+    const graph = structuredData(html);
+    const article = graph.find((item) => item['@type'] === 'BlogPosting');
+    const breadcrumbs = graph.find((item) => item['@type'] === 'BreadcrumbList');
+
+    expect(html).toContain('<meta property="og:type" content="article">');
+    expect(html).toContain(`<link rel="canonical" href="${articleUrl}">`);
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(html).toContain('<time datetime="2026-08-09">9 August 2026</time>');
+    expect(html).not.toContain('name="keywords"');
+    expect(article?.url).toBe(articleUrl);
+    expect(article?.author?.name).toBe('Yao Weng');
+    expect(breadcrumbs?.itemListElement).toHaveLength(2);
+  }
 });
