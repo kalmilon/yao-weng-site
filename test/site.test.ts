@@ -22,6 +22,7 @@ test('build contains the required static-site files', async () => {
     '404.html',
     'assets/styles.css',
     'assets/main.js',
+    'assets/noir.css',
     '554c3d74924b4cea86066a08cf075b06.txt',
     'favicon.svg',
     'robots.txt',
@@ -105,16 +106,17 @@ test('design lab contains ten proposals and three complete essays', async () => 
   }
 });
 
-test('the compact Signal Editorial page is the production homepage', async () => {
+test('the detective-noir case file is the production homepage', async () => {
   const html = await Bun.file(`${outputDir}/index.html`).text();
-  expect(html).toContain('class="one-page"');
-  expect(html).toContain('I build software <em>from the core system to the screen.</em>');
+  expect(html).toContain('class="noir-page"');
+  expect(html).toContain('Give me the part <em>that doesn’t add up.</em>');
   expect(html).toContain('Most of my time goes into SynthGrid');
-  expect(html.indexOf('class="one-project one-synth')).toBeLessThan(html.indexOf('class="one-project one-fingerbox'));
+  expect(html.indexOf('class="noir-case noir-case-synth')).toBeLessThan(html.indexOf('class="noir-case noir-case-fingerbox'));
   expect(html).toContain('<li>Core platform</li>');
   expect(html).toContain('<li>Operations</li>');
   expect(html).toContain('<link rel="canonical" href="https://yaoweng.me/">');
-  expect(html).toContain('class="one-identity reveal"');
+  expect(html).toContain('class="noir-dossier reveal"');
+  expect(html).toContain('Independent investigations / Argonotics');
   expect(html).not.toContain('/assets/private-review/');
   expect(html).not.toContain('class="review-bar"');
   expect(html).not.toContain('Private design lab');

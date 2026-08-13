@@ -4,8 +4,8 @@
   "description": "Yao Weng — founding engineer and product builder.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f1efe7",
-  "theme_color": "#f1efe7",
+  "background_color": "#070809",
+  "theme_color": "#090a0b",
   "icons": [
     {
       "src": "/favicon.svg",

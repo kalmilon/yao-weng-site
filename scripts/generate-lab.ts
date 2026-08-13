@@ -175,7 +175,7 @@ const siteTitle = 'Yao Weng — Founding Engineer & AI Systems Builder';
 const siteTitleMarkup = 'Yao Weng — Founding Engineer &amp; AI Systems Builder';
 const siteDescription = 'Yao Weng is a founding engineer at MindFront in Cape Town, building SynthGrid across AI infrastructure, product, integrations, deployment, and operations.';
 const sitePublishedAt = '2026-08-09T14:00:00+02:00';
-const siteModifiedAt = '2026-08-09T19:54:00+02:00';
+const siteModifiedAt = '2026-08-13T12:00:00+02:00';
 
 function jsonLd(data: unknown) {
   return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
@@ -473,7 +473,7 @@ function renderHomepage() {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#eeeadf">
+    <meta name="theme-color" content="#090a0b">
     <meta name="description" content="${siteDescription}">
     <meta name="author" content="Yao Weng">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -492,147 +492,173 @@ function renderHomepage() {
     <link rel="author" href="${canonicalOrigin}/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/assets/lab.css">
+    <link rel="stylesheet" href="/assets/noir.css">
     <script src="/assets/lab.js" type="module"></script>
     ${renderHomepageStructuredData()}
     <title>${siteTitleMarkup}</title>
   </head>
-  <body class="one-page">
+  <body class="noir-page">
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="one-shell">
-      <header class="one-nav">
-        <a class="one-brand" href="#top" aria-label="Yao Weng, home">
-          <span>YW</span>
-          <strong>Yao Weng</strong>
+    <div class="noir-atmosphere" aria-hidden="true">
+      <span class="noir-searchlight"></span>
+      <span class="noir-blinds"></span>
+    </div>
+
+    <div class="noir-shell">
+      <header class="noir-nav">
+        <a class="noir-brand" href="#top" aria-label="Yao Weng, home">
+          <span class="noir-monogram">YW</span>
+          <span class="noir-brand-copy"><small>Case file</small><strong>Yao Weng</strong></span>
         </a>
         <nav aria-label="Primary navigation">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
+          <a href="#work">Evidence</a>
+          <a href="#method">Method</a>
         </nav>
-        <a class="one-nav-link" href="${links.email}">Let’s talk ${arrow()}</a>
+        <div class="noir-nav-actions">
+          <span><i aria-hidden="true"></i> On assignment</span>
+          <a href="${links.email}">Open a case ${arrow()}</a>
+        </div>
       </header>
 
       <main id="main">
-        <section class="one-hero" id="top" aria-labelledby="one-title">
-          <div class="one-hero-copy reveal">
-            <p class="one-kicker"><i aria-hidden="true"></i> Founding engineer · Cape Town</p>
-            <h1 id="one-title">I build software <em>from the core system to the screen.</em></h1>
-            <p class="one-intro">I’m Yao Weng, a founding engineer at MindFront. Most of my time goes into SynthGrid: platform, product, integrations, deployment, and the operational work that keeps it running.</p>
-            <div class="one-actions">
-              <a class="one-button one-button-dark" href="#work">See the work ${arrow()}</a>
-              ${external(links.linkedin, 'LinkedIn', 'one-text-link')}
+        <section class="noir-hero" id="top" aria-labelledby="noir-title">
+          <div class="noir-hero-copy reveal">
+            <p class="noir-kicker"><span>Confidential / public record</span><span>Cape Town · ZA</span></p>
+            <h1 id="noir-title">Give me the part <em>that doesn’t add up.</em></h1>
+            <p class="noir-intro">I’m Yao Weng, a founding engineer at MindFront. I trace difficult systems from the core architecture to the final screen—then build what makes the whole thing work.</p>
+            <div class="noir-actions">
+              <a class="noir-button noir-button-paper" href="#work">Examine the evidence ${arrow()}</a>
+              ${external(links.linkedin, 'LinkedIn', 'noir-text-link')}
             </div>
+            <ul class="noir-hero-proof" aria-label="Professional profile">
+              <li><span>Primary case</span><strong>SynthGrid</strong></li>
+              <li><span>Operating range</span><strong>System → screen</strong></li>
+              <li><span>Disposition</span><strong>Build · ship · operate</strong></li>
+            </ul>
           </div>
 
-          <aside class="one-identity reveal" aria-label="Yao Weng, founding engineer at MindFront">
-            <p>Operator profile / 2026</p>
-            <strong aria-hidden="true">YW</strong>
-            <div class="one-identity-focus">
-              <span>Current focus</span>
-              <h2>SynthGrid</h2>
-              <p>AI systems · Product · Engineering</p>
+          <aside class="noir-dossier reveal" aria-label="Dossier for Yao Weng, founding engineer at MindFront">
+            <span class="noir-folder-tab">Subject / 001</span>
+            <div class="noir-dossier-head">
+              <span>Intelligence file</span>
+              <strong>Open</strong>
             </div>
+            <div class="noir-dossier-mark" aria-hidden="true"><span>Y</span><span>W</span></div>
             <dl>
-              <div><dt>Based</dt><dd>Cape Town</dd></div>
-              <div><dt>Mode</dt><dd>Build → ship → operate</dd></div>
+              <div><dt>Subject</dt><dd>Yao Weng</dd></div>
+              <div><dt>Occupation</dt><dd>Founding engineer</dd></div>
+              <div><dt>Known location</dt><dd>Cape Town</dd></div>
+              <div><dt>Current focus</dt><dd>SynthGrid</dd></div>
             </dl>
+            <div class="noir-stamp" aria-hidden="true">Gets it<br>done</div>
+            <span class="noir-file-code">MF–SG / 2026 / ACTIVE</span>
           </aside>
+
+          <p class="noir-margin-note reveal"><span>Observation 01</span> The whole mechanism matters. So does the person using it.</p>
         </section>
 
-        <dl class="one-proof reveal" aria-label="At a glance">
-          <div><dt>Role</dt><dd>Founding engineer</dd></div>
-          <div><dt>Core work</dt><dd>SynthGrid</dd></div>
-          <div><dt>Range</dt><dd>System → interface</dd></div>
-          <div><dt>Based</dt><dd>Cape Town</dd></div>
-        </dl>
+        <div class="noir-tape reveal" aria-label="Summary">
+          <span>Founding engineer</span><i aria-hidden="true">◆</i><span>AI systems</span><i aria-hidden="true">◆</i><span>Product engineering</span><i aria-hidden="true">◆</i><span>Game systems</span><i aria-hidden="true">◆</i><span>Compulsive toolmaker</span>
+        </div>
 
-        <section class="one-work" id="work" aria-labelledby="one-work-title">
-          <header class="one-section-head reveal">
-            <p>Selected work / 01–03</p>
-            <h2 id="one-work-title">What I’ve built.</h2>
+        <section class="noir-cases" id="work" aria-labelledby="noir-work-title">
+          <header class="noir-section-head reveal">
+            <div>
+              <p>Evidence log / 01–03</p>
+              <span>Selected work</span>
+            </div>
+            <h2 id="noir-work-title">Three cases. One pattern: follow it through.</h2>
           </header>
 
-          <div class="one-work-grid">
-            <article class="one-project one-synth reveal">
-              <div class="one-project-head">
-                <p>01 / MindFront · Primary focus</p>
-                <span>Founding engineer</span>
+          <div class="noir-case-grid">
+            <article class="noir-case noir-case-synth reveal">
+              <div class="noir-case-head">
+                <p><span>Case 01</span> MindFront / Primary assignment</p>
+                <strong><i aria-hidden="true"></i> Active</strong>
               </div>
-              <div class="one-synth-copy">
+              <div class="noir-case-copy">
                 <h3>SynthGrid</h3>
-                <p class="one-project-deck">AI connected to the software a business already uses.</p>
-                <p>I work across the core platform, web product, integrations, approval system, deployment, and day-to-day operations.</p>
-                ${external(links.synthgrid, 'Explore SynthGrid', 'one-card-link')}
+                <p class="noir-case-deck">AI connected to the software a business already depends on.</p>
+                <p>Most of my time goes into SynthGrid. I work across the core platform, web product, integrations, human approval, deployment, and the operational work that keeps it dependable.</p>
+                ${external(links.synthgrid, 'Inspect SynthGrid', 'noir-case-link')}
               </div>
-              <div class="one-system-map" aria-label="SynthGrid scope: context, action, approval, and record">
-                <span class="one-map-node one-map-context">Context</span>
-                <span class="one-map-node one-map-action">Action</span>
-                <strong>S</strong>
-                <span class="one-map-node one-map-approval">Approval</span>
-                <span class="one-map-node one-map-record">Record</span>
-                <i class="one-map-line one-map-line-a" aria-hidden="true"></i>
-                <i class="one-map-line one-map-line-b" aria-hidden="true"></i>
+              <div class="noir-evidence-map" aria-label="SynthGrid connects context, action, approval, and record">
+                <span class="noir-pin noir-pin-context">Context</span>
+                <span class="noir-pin noir-pin-action">Action</span>
+                <strong>SG</strong>
+                <span class="noir-pin noir-pin-approval">Approval</span>
+                <span class="noir-pin noir-pin-record">Record</span>
+                <i class="noir-thread noir-thread-a" aria-hidden="true"></i>
+                <i class="noir-thread noir-thread-b" aria-hidden="true"></i>
+                <i class="noir-thread noir-thread-c" aria-hidden="true"></i>
               </div>
-              <ul class="one-scope" aria-label="Areas of work">
+              <ul class="noir-scope" aria-label="Areas of work">
                 <li>Core platform</li><li>Web app</li><li>Integrations</li><li>Approval flows</li><li>Deployments</li><li>Operations</li>
               </ul>
             </article>
 
-            <article class="one-project one-fingerbox reveal">
-              <div class="one-project-head"><p>02 / Agnomen</p><span>Game + launch</span></div>
-              <div class="one-finger-mark" aria-hidden="true"><span>?</span><i></i></div>
-              <h3>Fingerbox</h3>
-              <p>I help build the game and handle much of its launch work, including the team’s gameplay and decision map and the web experience around it.</p>
-              <div class="one-project-links">
-                ${external(links.fingerbox, 'Steam', 'one-card-link')}
-                <a class="one-card-link" href="/writing/game-around-the-game/">Case note ${arrow()}</a>
+            <article class="noir-case noir-case-fingerbox reveal">
+              <div class="noir-case-head"><p><span>Case 02</span> Agnomen</p><strong>Game + launch</strong></div>
+              <div class="noir-question-mark" aria-hidden="true">?</div>
+              <div class="noir-small-case-copy">
+                <h3>Fingerbox</h3>
+                <p>A surreal indie game—and the operating layer around its launch. I built the team’s gameplay and decision map, creator research, web experiments, and tools for choosing the next move.</p>
+                <div class="noir-case-links">
+                  ${external(links.fingerbox, 'Steam', 'noir-case-link')}
+                  <a class="noir-case-link" href="/writing/game-around-the-game/">Read the case note ${arrow()}</a>
+                </div>
               </div>
             </article>
 
-            <article class="one-project one-tools reveal">
-              <div class="one-project-head"><p>03 / Workshop</p><span>Small, useful software</span></div>
-              <h3>Tools that finish the job.</h3>
-              <ul class="one-tool-list">
+            <article class="noir-case noir-case-tools reveal">
+              <div class="noir-case-head"><p><span>Case 03</span> The workshop</p><strong>Loose ends</strong></div>
+              <h3>Small tools.<br>Closed cases.</h3>
+              <ul class="noir-tool-list">
                 <li><a href="${links.appleMusic}" target="_blank" rel="noopener"><strong>Apple Music CLI</strong><span>Open source ${arrow()}</span></a></li>
                 <li><strong>Glean</strong><span>Local research + transcription</span></li>
                 <li><strong>Voice Memo Search</strong><span>On-device transcript search</span></li>
-                <li><strong>Maps List Builder</strong><span>Research to a real saved list</span></li>
+                <li><strong>Maps List Builder</strong><span>Research → saved list</span></li>
               </ul>
+              <a class="noir-case-link" href="/writing/useful-little-things/">Why small tools matter ${arrow()}</a>
             </article>
           </div>
         </section>
 
-        <section class="one-close" id="about" aria-labelledby="one-about-title">
-          <div class="one-about reveal">
-            <p>About</p>
-            <h2 id="one-about-title">I stay with the problem until the whole thing works.</h2>
-            <p>I’m an engineer in Cape Town. I like work that crosses product and engineering, where understanding the whole system matters as much as writing the code.</p>
+        <section class="noir-method" id="method" aria-labelledby="noir-method-title">
+          <div class="noir-method-statement reveal">
+            <p>Modus operandi</p>
+            <h2 id="noir-method-title">I don’t stop at the demo.</h2>
+            <blockquote>“The work is done when the system survives contact with reality.”</blockquote>
           </div>
-          <div class="one-contact reveal">
-            <p>Independent work / Argonotics</p>
-            <h2>Working on a difficult product or system?</h2>
-            <p>Send me what should happen, what happens now, and where it breaks.</p>
-            <div class="one-actions">
-              <a class="one-button one-button-acid" href="${links.consultEmail}">Email me ${arrow()}</a>
-              ${external(links.linkedin, 'LinkedIn', 'one-text-link')}
-            </div>
+          <ol class="noir-method-list">
+            <li class="reveal"><span>01</span><div><h3>Trace the whole system</h3><p>Find the real constraint, the awkward edge cases, and the person accountable for the result.</p></div></li>
+            <li class="reveal"><span>02</span><div><h3>Build the point of leverage</h3><p>Make the smallest complete intervention that changes what happens next.</p></div></li>
+            <li class="reveal"><span>03</span><div><h3>Stay through operations</h3><p>Deployment, feedback, recovery, and reliability are part of the product—not an epilogue.</p></div></li>
+          </ol>
+        </section>
+
+        <section class="noir-contact" id="about" aria-labelledby="noir-contact-title">
+          <div class="noir-contact-copy reveal">
+            <p>Independent investigations / Argonotics</p>
+            <h2 id="noir-contact-title">Got a difficult system that won’t behave?</h2>
+            <p>Send me what should happen, what happens now, and where the trail goes cold.</p>
           </div>
-          <nav class="one-notes reveal" aria-label="Selected writing">
-            <span>Selected notes</span>
-            <a href="/writing/human-judgement/">Approval is part of the product ${arrow()}</a>
-            <a href="/writing/useful-little-things/">In praise of the useful little thing ${arrow()}</a>
-          </nav>
+          <div class="noir-contact-actions reveal">
+            <a class="noir-button noir-button-red" href="${links.consultEmail}">Tell me the case ${arrow()}</a>
+            ${external(links.linkedin, 'Check the record on LinkedIn', 'noir-text-link')}
+          </div>
+          <div class="noir-contact-seal" aria-hidden="true"><span>YW</span><small>Cape Town<br>South Africa</small></div>
         </section>
       </main>
 
-      <footer class="one-footer">
+      <footer class="noir-footer">
         <span>© <span data-current-year>2026</span> Yao Weng</span>
         <nav aria-label="Social links">
           ${external(links.linkedin, 'LinkedIn')}
           ${external(links.github, 'GitHub')}
           <a href="${links.email}">Email ${arrow()}</a>
         </nav>
-        <span>Cape Town, South Africa</span>
+        <span>File remains open</span>
       </footer>
     </div>
   </body>
