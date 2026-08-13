@@ -1,24 +1,28 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en-ZA">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f1efe7">
+    <meta name="theme-color" content="#090a0b">
     <meta name="robots" content="noindex">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/styles.css">
+    <link rel="stylesheet" href="/assets/noir.css">
     <title>Page not found — Yao Weng</title>
   </head>
-  <body class="error-page">
-    <main class="error-card">
-      <a class="wordmark" href="/" aria-label="Yao Weng, home">
-        <span class="wordmark-mark" aria-hidden="true">YW</span>
-        <span class="wordmark-text">Yao Weng</span>
-      </a>
-      <p class="error-code">404</p>
-      <h1>This path goes nowhere interesting.</h1>
-      <p>The useful stuff is still exactly where we left it.</p>
-      <a class="button" href="/">Return home <span aria-hidden="true">→</span></a>
+  <body class="noir-page noir-error-page">
+    <div class="noir-atmosphere" aria-hidden="true"><span class="noir-searchlight"></span><span class="noir-blinds"></span></div>
+    <main class="noir-error">
+      <section class="noir-error-card" aria-labelledby="error-title">
+        <a class="noir-brand" href="/" aria-label="Yao Weng, home">
+          <span class="noir-monogram">YW</span>
+          <span class="noir-brand-copy"><small>Case file</small><strong>Yao Weng</strong></span>
+        </a>
+        <p class="noir-error-code">Case 404 / Cold trail</p>
+        <h1 id="error-title">This lead went cold.</h1>
+        <p>No evidence was recovered at this address. The active files are still where we left them.</p>
+        <a class="noir-button noir-button-red" href="/">Return to the case files <span aria-hidden="true">→</span></a>
+        <span class="noir-error-stamp" aria-hidden="true">Not<br>found</span>
+      </section>
     </main>
   </body>
 </html>

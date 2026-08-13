@@ -1,5 +1,24 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const noirPage = document.querySelector('.noir-page');
+if (noirPage && !reducedMotion) {
+  let nextFrame = 0;
+  let pointerX = window.innerWidth * 0.72;
+  let pointerY = 260;
+
+  document.addEventListener('pointermove', (event) => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (nextFrame) return;
+
+    nextFrame = requestAnimationFrame(() => {
+      noirPage.style.setProperty('--spot-x', `${pointerX}px`);
+      noirPage.style.setProperty('--spot-y', `${pointerY}px`);
+      nextFrame = 0;
+    });
+  }, { passive: true });
+}
+
 document.querySelectorAll('[data-current-year]').forEach((node) => {
   node.textContent = String(new Date().getFullYear());
 });
