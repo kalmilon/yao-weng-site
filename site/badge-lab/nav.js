@@ -22,6 +22,7 @@
     ['orange-forge', 'Orange Forge'],
     ['bubbles-y2k', 'Bubbles Y2K'],
     ['special-operations', 'Special Operations'],
+    ['minimal-signal', 'Minimal Signal'],
   ];
 
   const rawIndex = Number.parseInt(document.body.dataset.badgeIndex || '', 10);

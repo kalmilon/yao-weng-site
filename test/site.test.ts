@@ -107,12 +107,12 @@ test('design lab contains ten proposals and three complete essays', async () => 
   }
 });
 
-test('badge lab contains 22 private, image-free coded mockups', async () => {
+test('badge lab contains 23 private, image-free coded mockups', async () => {
   const gallery = await Bun.file(`${outputDir}/badge-lab/index.html`).text();
   const slugs = [...gallery.matchAll(/href="\/badge-lab\/([^/]+)\/"/g)].map((match) => match[1]);
   const uniqueSlugs = [...new Set(slugs)];
 
-  expect(uniqueSlugs).toHaveLength(22);
+  expect(uniqueSlugs).toHaveLength(23);
   expect(gallery).toContain('name="robots" content="noindex, nofollow"');
 
   for (const [index, slug] of uniqueSlugs.entries()) {

@@ -39,6 +39,8 @@
       .card[data-family="right"] .card-label { color:#7590ff; }
       .card[data-family="special"] { border-color:#71804c; }
       .card[data-family="special"] .card-label { color:#d4e85e; }
+      .card[data-family="minimal"] { border-color:#dedbd0; }
+      .card[data-family="minimal"] .card-label { color:#f1e7ca; }
       .card[hidden] { display:none; }
       footer { display:flex; min-height:100px; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--line); color:var(--muted); font-family:"SFMono-Regular",Consolas,monospace; font-size:9px; text-transform:uppercase; }
       footer a { color:var(--ink); }
@@ -55,17 +57,18 @@
           <h1>Badge<br><span>Lab.</span></h1>
         </div>
         <div>
-          <p class="intro">Twenty-two versions of the same portfolio: twenty-one translated from the reference sheet, plus one built around an operator’s doctrine. Same evidence. Completely different signal.</p>
-          <span class="count">22 coded mockups · image-free · use ← → to review</span>
+          <p class="intro">Twenty-three versions of the same portfolio: twenty-one translated from the reference sheet, one operator’s doctrine, and one reduced to the minimum. Same evidence. Completely different signal.</p>
+          <span class="count">23 coded mockups · image-free · use ← → to review</span>
         </div>
       </header>
 
       <nav class="filters" aria-label="Filter design families">
-        <button type="button" data-filter="all" aria-pressed="true">All 22</button>
+        <button type="button" data-filter="all" aria-pressed="true">All 23</button>
         <button type="button" data-filter="left" aria-pressed="false">Pixel + small web</button>
         <button type="button" data-filter="middle" aria-pressed="false">Human + experimental</button>
         <button type="button" data-filter="right" aria-pressed="false">Browser + Y2K</button>
         <button type="button" data-filter="special" aria-pressed="false">Operator doctrine</button>
+        <button type="button" data-filter="minimal" aria-pressed="false">Minimal</button>
       </nav>
 
       <main class="grid">
@@ -93,6 +96,7 @@
         <article class="card" data-family="right"><div class="preview"><iframe src="/badge-lab/orange-forge/" title="Orange Forge preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">20 / Open-source forge</p><h2>Orange Forge</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/orange-forge/" aria-label="Open Orange Forge"></a></article>
         <article class="card" data-family="right"><div class="preview"><iframe src="/badge-lab/bubbles-y2k/" title="Bubbles Y2K preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">21 / Soft Y2K</p><h2>Bubbles Y2K</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/bubbles-y2k/" aria-label="Open Bubbles Y2K"></a></article>
         <article class="card" data-family="special"><div class="preview"><iframe src="/badge-lab/special-operations/" title="Special Operations preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">22 / Operator doctrine</p><h2>Special Operations</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/special-operations/" aria-label="Open Special Operations"></a></article>
+        <article class="card" data-family="minimal"><div class="preview"><iframe src="/badge-lab/minimal-signal/" title="Minimal Signal preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">23 / Less, but exact</p><h2>Minimal Signal</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/minimal-signal/" aria-label="Open Minimal Signal"></a></article>
       </main>
 
       <footer><span>Private · noindex · yaoweng.me design study</span><a href="/">Return to current site ↗</a></footer>
