@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Yao Weng — Purple Directory</title>
+  <style>
+    :root {
+      --night: #171129;
+      --purple: #7947f2;
+      --purple-hi: #a77cff;
+      --purple-lo: #452489;
+      --cream: #fff8d6;
+      --aqua: #63f5e6;
+      --pink: #ff70b8;
+      --ink: #160e2e;
+      --pixel: 4px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 320px; background: var(--night); }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding: clamp(.7rem, 2vw, 1.5rem);
+      color: var(--cream);
+      font-family: "Courier New", Courier, monospace;
+      image-rendering: pixelated;
+      background:
+        linear-gradient(#211640 65%, #2b1a53 65%),
+        var(--night);
+    }
+
+    a { color: inherit; }
+
+    .game {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      border: var(--pixel) solid #0a0711;
+      outline: var(--pixel) solid #5e38b3;
+      background: var(--purple);
+      box-shadow: 14px 14px 0 #0a0711;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: .65rem 1rem;
+      border-bottom: var(--pixel) solid #0a0711;
+      color: white;
+      background: var(--ink);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .hearts { color: var(--pink); letter-spacing: .25em; }
+
+    .sign {
+      position: relative;
+      padding: clamp(1.5rem, 4vw, 3.2rem) 1rem 2.2rem;
+      overflow: hidden;
+      border-bottom: var(--pixel) solid #0a0711;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.08) 50%, transparent 50%) 0 0 / 16px 16px,
+        linear-gradient(rgba(255,255,255,.05) 50%, transparent 50%) 0 0 / 16px 16px,
+        var(--purple);
+      text-align: center;
+    }
+
+    .cloud {
+      position: absolute;
+      width: 92px;
+      height: 24px;
+      background: rgba(255,255,255,.16);
+      box-shadow: 24px -16px 0 rgba(255,255,255,.16), 48px 0 0 rgba(255,255,255,.16);
+    }
+
+    .cloud.one { top: 25px; left: 5%; }
+    .cloud.two { right: 10%; bottom: 38px; transform: scale(.7); }
+
+    .eyebrow { margin: 0 0 .75rem; color: var(--aqua); font-size: .72rem; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: white;
+      font: 900 clamp(3.1rem, 9vw, 7.4rem)/.82 "Courier New", monospace;
+      letter-spacing: -.1em;
+      text-transform: uppercase;
+      text-shadow: 5px 0 #231443, 0 5px #231443, 5px 5px #231443, 9px 9px 0 var(--purple-lo);
+    }
+
+    h1 span { color: var(--aqua); }
+
+    .tagline {
+      max-width: 56ch;
+      margin: 1.4rem auto 0;
+      padding: .55rem .8rem;
+      border: var(--pixel) solid #120b26;
+      color: var(--ink);
+      background: var(--cream);
+      box-shadow: 6px 6px 0 #120b26;
+      font-size: clamp(.72rem, 1.4vw, .95rem);
+      font-weight: 900;
+      line-height: 1.45;
+    }
+
+    .town {
+      padding: clamp(1rem, 3vw, 2rem);
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, #c7b5ff 25%, transparent 25%) -16px 0 / 32px 32px,
+        linear-gradient(225deg, #c7b5ff 25%, transparent 25%) -16px 0 / 32px 32px,
+        linear-gradient(315deg, #c7b5ff 25%, transparent 25%) 0 0 / 32px 32px,
+        linear-gradient(45deg, #c7b5ff 25%, #b294fa 25%) 0 0 / 32px 32px;
+    }
+
+    .town-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding: .75rem 1rem;
+      border: var(--pixel) solid var(--ink);
+      background: var(--cream);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .town-head h2 { margin: 0; font-size: clamp(1rem, 2.4vw, 1.6rem); text-transform: uppercase; }
+    .town-head p { margin: 0; font-size: .68rem; font-weight: 900; }
+
+    .map {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+
+    .building {
+      position: relative;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.2rem;
+      overflow: hidden;
+      border: var(--pixel) solid var(--ink);
+      color: var(--cream);
+      background: var(--purple-lo);
+      box-shadow: 7px 7px 0 var(--ink);
+      text-decoration: none;
+      transition: transform .08s steps(2, end), box-shadow .08s steps(2, end);
+    }
+
+    .building:hover, .building:focus-visible { transform: translate(4px, 4px); box-shadow: 3px 3px 0 var(--ink); }
+
+    .building.primary {
+      grid-row: span 2;
+      min-height: 396px;
+      color: var(--ink);
+      background: var(--aqua);
+    }
+
+    .building.game-tile { background: var(--pink); color: var(--ink); }
+    .building.tools { background: #34205f; }
+    .building.contact-tile { background: var(--cream); color: var(--ink); }
+
+    .roof {
+      height: 42px;
+      margin: -1.2rem -1.2rem 1rem;
+      border-bottom: var(--pixel) solid var(--ink);
+      background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(0,0,0,.18) 12px 24px);
+    }
+
+    .building.primary .roof { height: 70px; background: repeating-linear-gradient(90deg, var(--purple) 0 24px, var(--purple-hi) 24px 48px); }
+
+    .place { margin: 0 0 .5rem; font-size: .61rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+
+    .building h3 { margin: 0; font-size: clamp(1.35rem, 3vw, 2.5rem); line-height: .95; text-transform: uppercase; }
+    .building.primary h3 { font-size: clamp(2.2rem, 5vw, 4.8rem); letter-spacing: -.08em; }
+    .building p { max-width: 43ch; margin: .85rem 0 0; font-size: .76rem; font-weight: 700; line-height: 1.5; }
+
+    .enter {
+      align-self: flex-start;
+      margin-top: 1.2rem;
+      padding: .45rem .6rem;
+      border: 3px solid currentColor;
+      background: rgba(255,255,255,.16);
+      font-size: .65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .road {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .75rem 1rem;
+      border-top: var(--pixel) solid var(--ink);
+      color: var(--cream);
+      background: #23183d;
+      font-size: .65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 760px) {
+      .game { box-shadow: 8px 8px 0 #0a0711; }
+      .map { grid-template-columns: 1fr 1fr; }
+      .building.primary { grid-column: 1 / -1; grid-row: auto; min-height: 300px; }
+      .town-head p { display: none; }
+    }
+
+    @media (max-width: 470px) {
+      body { padding: .45rem; }
+      .hud span:nth-child(2) { display: none; }
+      h1 { font-size: clamp(3rem, 18vw, 4.5rem); }
+      .map { grid-template-columns: 1fr; }
+      .building.primary { grid-column: auto; min-height: 330px; }
+      .building { min-height: 170px; }
+      .road span:last-child { display: none; }
+    }
+  </style>
+</head>
+<body data-badge-index="17" data-badge-title="Purple Directory">
+  <main class="game">
+    <header class="hud">
+      <span class="hearts">♥ ♥ ♥</span><span>PLAYER: YAO</span><span>ZONE 021</span>
+    </header>
+
+    <section class="sign" aria-labelledby="town-title">
+      <span class="cloud one" aria-hidden="true"></span><span class="cloud two" aria-hidden="true"></span>
+      <p class="eyebrow">You have arrived at</p>
+      <h1 id="town-title">YAO<span>.</span>TOWN</h1>
+      <p class="tagline">A small, high-agency district for AI systems, shipped products, games, and useful tools.</p>
+    </section>
+
+    <section class="town" aria-labelledby="directory-title">
+      <header class="town-head">
+        <h2 id="directory-title">Choose a destination</h2>
+        <p>Use arrow keys / curiosity</p>
+      </header>
+
+      <div class="map">
+        <a class="building primary" href="https://mindfront.ai/synthgrid">
+          <span class="roof" aria-hidden="true"></span>
+          <div>
+            <p class="place">Main district · MindFront</p>
+            <h3>SynthGrid<br>Works</h3>
+            <p>Yao is a founding engineer building across the core platform, product, integrations, approval, deployment, and operations.</p>
+          </div>
+          <span class="enter">Enter primary project →</span>
+        </a>
+
+        <a class="building game-tile" href="https://store.steampowered.com/app/4148990/Fingerbox/">
+          <span class="roof" aria-hidden="true"></span>
+          <div><p class="place">Arcade lane</p><h3>Fingerbox</h3><p>Game craft and the work of launching it for real.</p></div>
+          <span class="enter">Play route →</span>
+        </a>
+
+        <a class="building tools" href="https://github.com/kalmilon">
+          <span class="roof" aria-hidden="true"></span>
+          <div><p class="place">Workshop row</p><h3>Small tools</h3><p>Focused software for annoying problems.</p></div>
+          <span class="enter">Browse code →</span>
+        </a>
+
+        <a class="building contact-tile" href="mailto:yao.weng25@outlook.com">
+          <span class="roof" aria-hidden="true"></span>
+          <div><p class="place">Town hall</p><h3>Send a signal</h3><p>Have something difficult that needs shipping?</p></div>
+          <span class="enter">Email Yao →</span>
+        </a>
+
+        <a class="building" href="https://za.linkedin.com/in/yao-weng-0089a4294">
+          <span class="roof" aria-hidden="true"></span>
+          <div><p class="place">Cape Town</p><h3>Resident file</h3><p>Founding engineer. Builder. Operator.</p></div>
+          <span class="enter">View profile →</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="road"><span>← The web is a place</span><span>Next save point: shipped</span></footer>
+  </main>
+  <script src="/badge-lab/nav.js" defer></script>
+</body>
+</html>

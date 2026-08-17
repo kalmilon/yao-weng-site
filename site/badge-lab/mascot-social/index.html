@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Yao Weng — Mascot Social</title>
+  <style>
+    :root {
+      --coal: #17191d;
+      --panel: #23262c;
+      --line: #3c414b;
+      --fog: #a9b0bd;
+      --white: #f5f6f8;
+      --acid: #c7ff4a;
+      --sky: #73d5ff;
+      --coral: #ff826e;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 320px; background: var(--coal); }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--white);
+      font-family: "Courier New", Courier, monospace;
+      background:
+        radial-gradient(circle at 16% 12%, rgba(115,213,255,.12), transparent 22rem),
+        radial-gradient(circle at 88% 78%, rgba(199,255,74,.08), transparent 30rem),
+        var(--coal);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .17;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5' viewBox='0 0 5 5'%3E%3Cpath d='M0 0h1v1H0zM3 2h1v1H3zM1 4h1v1H1z' fill='%23fff'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; }
+
+    .shell {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+
+    .network-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .85rem 1rem;
+      border: 1px solid var(--line);
+      background: rgba(35,38,44,.9);
+      box-shadow: 7px 7px 0 #0d0e10;
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .signal { display: flex; align-items: center; gap: .55rem; }
+    .dot { width: .65rem; height: .65rem; border-radius: 50%; background: var(--acid); box-shadow: 0 0 12px var(--acid); }
+    .network-links { display: flex; gap: 1rem; }
+    .network-links a { color: var(--fog); text-decoration: none; }
+    .network-links a:hover { color: var(--acid); }
+
+    .profile {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1px;
+      margin-top: 1rem;
+      border: 1px solid var(--line);
+      background: var(--line);
+      box-shadow: 12px 12px 0 #0d0e10;
+    }
+
+    .identity, .timeline { background: var(--panel); }
+
+    .identity {
+      padding: clamp(1.4rem, 3vw, 2.6rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .identity::after {
+      content: "YW/ONLINE";
+      position: absolute;
+      right: -1.3rem;
+      bottom: 4.5rem;
+      color: rgba(255,255,255,.035);
+      font: 900 3.2rem/1 Arial, sans-serif;
+      transform: rotate(-90deg);
+      transform-origin: bottom right;
+    }
+
+    .mascot-wrap {
+      min-height: 250px;
+      display: grid;
+      place-items: center;
+      margin: -1rem -1rem 1.5rem;
+      border-bottom: 1px dashed #4a505c;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.035) 50%, transparent 50%) 0 0 / 8px 8px,
+        linear-gradient(rgba(255,255,255,.035) 50%, transparent 50%) 0 0 / 8px 8px;
+    }
+
+    .mascot {
+      width: 168px;
+      height: 132px;
+      position: relative;
+      border: 5px solid #0a0b0d;
+      border-radius: 48% 52% 43% 57% / 51% 47% 53% 49%;
+      background: var(--sky);
+      box-shadow:
+        9px 9px 0 #0a0b0d,
+        inset -18px -16px 0 rgba(0,0,0,.12);
+      transform: rotate(-3deg);
+      animation: hover 3.2s steps(4, end) infinite;
+    }
+
+    .mascot::before,
+    .mascot::after {
+      content: "";
+      position: absolute;
+      top: -29px;
+      width: 40px;
+      height: 50px;
+      border: 5px solid #0a0b0d;
+      border-bottom: 0;
+      background: var(--sky);
+      z-index: -1;
+    }
+
+    .mascot::before { left: 21px; border-radius: 34px 5px 0 0; transform: rotate(-18deg); }
+    .mascot::after { right: 21px; border-radius: 5px 34px 0 0; transform: rotate(18deg); }
+
+    .eye {
+      position: absolute;
+      top: 48px;
+      width: 19px;
+      height: 24px;
+      border-radius: 50%;
+      background: #111;
+      box-shadow: inset 5px 4px 0 white;
+    }
+
+    .eye.left { left: 43px; }
+    .eye.right { right: 43px; }
+
+    .mouth {
+      position: absolute;
+      left: 50%;
+      top: 80px;
+      width: 38px;
+      height: 20px;
+      border: 5px solid #111;
+      border-top: 0;
+      border-radius: 0 0 30px 30px;
+      transform: translateX(-50%);
+    }
+
+    .spark {
+      position: absolute;
+      right: -24px;
+      top: 15px;
+      color: var(--acid);
+      font-size: 2rem;
+      text-shadow: 0 0 9px var(--acid);
+    }
+
+    @keyframes hover { 50% { transform: translateY(-7px) rotate(2deg); } }
+
+    .handle { margin: 0; color: var(--acid); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+
+    h1 {
+      margin: .5rem 0 .65rem;
+      font: 900 clamp(2.7rem, 5vw, 4.3rem)/.85 Arial, sans-serif;
+      letter-spacing: -.07em;
+    }
+
+    .bio { margin: 0; color: var(--fog); font-size: .84rem; line-height: 1.65; }
+    .location { margin: 1rem 0 0; color: var(--sky); font-size: .7rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 1.5rem;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .stat { padding: .75rem .4rem; background: #1b1e23; text-align: center; }
+    .stat b { display: block; color: var(--white); font: 900 1.1rem/1 Arial, sans-serif; }
+    .stat span { color: var(--fog); font-size: .53rem; letter-spacing: .1em; text-transform: uppercase; }
+
+    .contact {
+      display: block;
+      margin-top: 1rem;
+      padding: .8rem;
+      border: 1px solid var(--acid);
+      color: #111;
+      background: var(--acid);
+      text-align: center;
+      text-decoration: none;
+      font-size: .7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .timeline { min-width: 0; }
+
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--fog);
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .timeline-head b { color: var(--white); }
+
+    .post {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 1rem;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .post:last-child { border-bottom: 0; }
+
+    .mini-avatar {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #0c0d0f;
+      border-radius: 14px 12px 16px 10px;
+      color: #101214;
+      background: var(--sky);
+      box-shadow: 3px 3px 0 #0c0d0f;
+      font: 900 .8rem Arial, sans-serif;
+    }
+
+    .post-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; color: var(--fog); font-size: .68rem; }
+    .post-meta strong { color: var(--white); }
+
+    .post h2 { margin: .85rem 0 .55rem; font: 900 clamp(1.5rem, 3vw, 2.5rem)/1 Arial, sans-serif; letter-spacing: -.04em; }
+    .post p { max-width: 62ch; margin: 0; color: #d0d4db; font-size: .82rem; line-height: 1.65; }
+
+    .post-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+    .post-tags li { padding: .25rem .4rem; color: var(--sky); background: #17191d; font-size: .63rem; }
+
+    .post-actions { display: flex; gap: 1rem; margin-top: 1rem; color: var(--fog); font-size: .65rem; }
+    .post-actions a { color: var(--acid); text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 1rem, 620px); padding-top: .5rem; }
+      .profile { grid-template-columns: 1fr; box-shadow: 7px 7px 0 #0d0e10; }
+      .mascot-wrap { min-height: 210px; }
+      .identity::after { display: none; }
+      .network-links a:nth-child(2) { display: none; }
+    }
+
+    @media (max-width: 430px) {
+      .network-bar { font-size: .6rem; }
+      .post { grid-template-columns: 34px 1fr; gap: .75rem; padding: 1rem; }
+      .mini-avatar { width: 34px; height: 34px; }
+      .post-meta time { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { .mascot { animation: none; } }
+  </style>
+</head>
+<body data-badge-index="16" data-badge-title="Mascot Social">
+  <main class="shell">
+    <header class="network-bar">
+      <div class="signal"><span class="dot" aria-hidden="true"></span><strong>YaoNet / node online</strong></div>
+      <nav class="network-links" aria-label="Profile links">
+        <a href="https://github.com/kalmilon">Code</a>
+        <a href="https://za.linkedin.com/in/yao-weng-0089a4294">LinkedIn</a>
+      </nav>
+    </header>
+
+    <div class="profile">
+      <aside class="identity">
+        <div class="mascot-wrap" aria-label="A friendly original blue digital creature">
+          <div class="mascot" aria-hidden="true">
+            <span class="eye left"></span><span class="eye right"></span><span class="mouth"></span><span class="spark">✦</span>
+          </div>
+        </div>
+        <p class="handle">@yao@gets.it.done</p>
+        <h1>Yao<br>Weng</h1>
+        <p class="bio">Founding engineer at MindFront. I turn difficult AI systems into products people can actually operate.</p>
+        <p class="location">⌖ Cape Town, South Africa</p>
+        <div class="stats" aria-label="Areas of work">
+          <div class="stat"><b>01</b><span>platform</span></div>
+          <div class="stat"><b>02</b><span>product</span></div>
+          <div class="stat"><b>∞</b><span>shipping</span></div>
+        </div>
+        <a class="contact" href="mailto:yao.weng25@outlook.com">Message Yao</a>
+      </aside>
+
+      <section class="timeline" aria-labelledby="field-notes">
+        <header class="timeline-head"><b id="field-notes">Field notes</b><span>3 transmissions</span></header>
+
+        <article class="post">
+          <span class="mini-avatar" aria-hidden="true">YW</span>
+          <div>
+            <div class="post-meta"><strong>Yao Weng · @yao</strong><time datetime="2026">Pinned</time></div>
+            <h2>SynthGrid is the main quest.</h2>
+            <p>Core platform, product, integrations, human approval, deployment and day-two operations. Not a demo layer—a complete working system.</p>
+            <ul class="post-tags"><li>#ai-systems</li><li>#infrastructure</li><li>#product</li></ul>
+            <div class="post-actions"><a href="https://mindfront.ai/synthgrid">↗ open project</a><span>★ primary</span></div>
+          </div>
+        </article>
+
+        <article class="post">
+          <span class="mini-avatar" aria-hidden="true">YW</span>
+          <div>
+            <div class="post-meta"><strong>Yao Weng · @yao</strong><time datetime="2026">Side channel</time></div>
+            <h2>Fingerbox: built, polished, launched.</h2>
+            <p>A small game project with the whole lifecycle attached—from playful concept to a real Steam page.</p>
+            <div class="post-actions"><a href="https://store.steampowered.com/app/4148990/Fingerbox/">↗ view on Steam</a><span>⌁ game / launch</span></div>
+          </div>
+        </article>
+
+        <article class="post">
+          <span class="mini-avatar" aria-hidden="true">YW</span>
+          <div>
+            <div class="post-meta"><strong>Yao Weng · @yao</strong><time datetime="2026">Ongoing</time></div>
+            <h2>Small tools count, too.</h2>
+            <p>Quick utilities and experiments that turn repeated friction into a solved problem.</p>
+            <div class="post-actions"><a href="https://github.com/kalmilon">↗ browse GitHub</a><span>+ follow the work</span></div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <script src="/badge-lab/nav.js" defer></script>
+</body>
+</html>
