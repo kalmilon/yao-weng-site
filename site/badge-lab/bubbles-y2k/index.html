@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Yao Weng — Bubbles Y2K</title>
+  <style>
+    :root {
+      --aqua: #73ded7;
+      --aqua-deep: #168f98;
+      --aqua-pale: #d8fcf7;
+      --blue: #4869c9;
+      --lavender: #cbc9f4;
+      --ink: #203039;
+      --muted: #6f7d82;
+      --white: #fbfffe;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 320px; background: #effbf9; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 7% 12%, rgba(115,222,215,.38), transparent 27rem),
+        radial-gradient(circle at 86% 85%, rgba(203,201,244,.48), transparent 30rem),
+        linear-gradient(135deg, #fafffe, #edf9f8);
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1380px, 100%);
+      min-height: 100svh;
+      position: relative;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(1px);
+    }
+
+    .orb::before {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: inherit;
+      box-shadow: inset 20px 24px 34px rgba(255,255,255,.75), inset -24px -28px 40px rgba(36,145,154,.18);
+    }
+
+    .orb.a { width: 330px; height: 330px; top: -150px; right: 10%; background: rgba(115,222,215,.38); }
+    .orb.b { width: 190px; height: 190px; left: -70px; bottom: 12%; background: rgba(203,201,244,.45); }
+    .orb.c { width: 78px; height: 78px; right: 5%; top: 45%; background: rgba(115,222,215,.42); }
+    .orb.d { width: 34px; height: 34px; left: 43%; top: 11%; background: rgba(72,105,201,.2); }
+
+    .topbar {
+      width: calc(100% - clamp(1.5rem, 5vw, 5rem));
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0 auto;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid rgba(32,48,57,.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      font: 700 1rem/1 Georgia, "Times New Roman", serif;
+      letter-spacing: .03em;
+    }
+
+    .bubble-mark {
+      width: 35px;
+      height: 35px;
+      position: relative;
+      border: 1px solid rgba(22,143,152,.3);
+      border-radius: 50%;
+      background: linear-gradient(145deg, white, var(--aqua));
+      box-shadow: inset 7px 7px 8px white, inset -5px -6px 9px rgba(22,143,152,.22), 0 5px 12px rgba(29,119,128,.15);
+    }
+
+    .bubble-mark::after { content: ""; position: absolute; width: 11px; height: 11px; left: 6px; top: 5px; border-radius: 50%; background: rgba(255,255,255,.92); }
+
+    .topnav { display: flex; align-items: center; gap: 1.5rem; }
+    .topnav a { color: #56676d; font-size: .75rem; text-decoration: none; }
+    .topnav .hello { padding: .65rem 1rem; border: 1px solid rgba(32,48,57,.2); border-radius: 2rem; color: var(--aqua-deep); background: rgba(255,255,255,.7); box-shadow: 0 8px 20px rgba(30,108,115,.08); }
+
+    .hero {
+      min-height: 490px;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: clamp(1rem, 4vw, 5rem);
+      padding: clamp(3rem, 7vw, 7rem) clamp(.75rem, 5vw, 4rem) clamp(2rem, 4vw, 4rem);
+    }
+
+    .eyebrow { margin: 0 0 1rem; color: var(--aqua-deep); font-size: .68rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font: 400 clamp(4rem, 8.5vw, 8.2rem)/.78 Georgia, "Times New Roman", serif;
+      letter-spacing: -.075em;
+    }
+
+    h1 em { color: var(--aqua-deep); font-weight: 400; }
+
+    .lede { max-width: 52ch; margin: 1.6rem 0 0; color: var(--muted); font-size: clamp(.9rem, 1.3vw, 1.05rem); line-height: 1.65; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
+
+    .button {
+      padding: .8rem 1.1rem;
+      border: 1px solid rgba(32,48,57,.17);
+      border-radius: 2rem;
+      background: rgba(255,255,255,.75);
+      box-shadow: 0 10px 24px rgba(27,111,119,.10), inset 0 1px white;
+      font-size: .75rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.primary { color: white; border-color: var(--aqua-deep); background: var(--aqua-deep); }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(27,111,119,.18); }
+
+    .bio-orbit {
+      min-height: 390px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .planet {
+      width: min(340px, 76vw);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 1px solid rgba(32,48,57,.16);
+      border-radius: 50%;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 32% 24%, white 0 8%, transparent 9%),
+        radial-gradient(circle at 34% 29%, #f9ffff 0 10%, transparent 36%),
+        linear-gradient(145deg, rgba(255,255,255,.85), rgba(115,222,215,.64));
+      box-shadow:
+        inset 28px 30px 55px rgba(255,255,255,.95),
+        inset -32px -40px 60px rgba(31,140,150,.15),
+        0 30px 60px rgba(30,126,134,.16);
+    }
+
+    .planet::before,
+    .planet::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(72,105,201,.2);
+      border-radius: 50%;
+      transform: rotate(-18deg);
+    }
+
+    .planet::before { width: 130%; height: 43%; }
+    .planet::after { width: 155%; height: 66%; border-style: dashed; border-color: rgba(22,143,152,.22); transform: rotate(23deg); }
+
+    .monogram {
+      position: relative;
+      z-index: 2;
+      font: 400 clamp(4.7rem, 10vw, 7.7rem)/1 Georgia, serif;
+      letter-spacing: -.16em;
+      transform: translateX(-.06em);
+    }
+
+    .satellite {
+      position: absolute;
+      z-index: 3;
+      padding: .55rem .75rem;
+      border: 1px solid rgba(32,48,57,.16);
+      border-radius: 2rem;
+      color: var(--aqua-deep);
+      background: rgba(255,255,255,.86);
+      box-shadow: 0 9px 22px rgba(31,119,127,.13);
+      font-size: .65rem;
+      font-weight: 800;
+    }
+
+    .satellite.one { top: 7%; right: 6%; }
+    .satellite.two { left: 1%; bottom: 19%; color: var(--blue); }
+    .satellite.three { right: 0; bottom: 6%; color: #7866b0; }
+
+    .work {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.35fr .8fr .8fr;
+      gap: 1rem;
+      padding: 0 clamp(.75rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem);
+    }
+
+    .card {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.2rem, 2.5vw, 2rem);
+      overflow: hidden;
+      border: 1px solid rgba(32,48,57,.12);
+      border-radius: 2rem;
+      background: rgba(255,255,255,.62);
+      box-shadow: 0 18px 45px rgba(33,122,130,.09), inset 0 1px white;
+      backdrop-filter: blur(14px);
+    }
+
+    .card.primary {
+      color: #17434a;
+      background:
+        radial-gradient(circle at 92% 15%, rgba(255,255,255,.9), transparent 6rem),
+        linear-gradient(145deg, rgba(216,252,247,.95), rgba(115,222,215,.62));
+    }
+
+    .card .num { color: var(--aqua-deep); font-size: .64rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .card h2 { margin: .8rem 0 .6rem; font: 400 clamp(1.55rem, 3vw, 2.8rem)/1 Georgia, serif; letter-spacing: -.04em; }
+    .card p { flex: 1; margin: 0 0 1rem; color: #687a80; font-size: .75rem; line-height: 1.6; }
+    .card.primary p { color: #426970; }
+    .card a { align-self: flex-start; color: var(--aqua-deep); font-size: .7rem; font-weight: 800; text-decoration: none; }
+
+    .footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem clamp(.75rem, 5vw, 4rem);
+      border-top: 1px solid rgba(32,48,57,.1);
+      color: var(--muted);
+      font-size: .66rem;
+    }
+
+    .footer a { color: var(--aqua-deep); }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; padding-top: 4rem; }
+      .bio-orbit { min-height: 360px; }
+      .work { grid-template-columns: 1fr 1fr; }
+      .card.primary { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 500px) {
+      .topnav a:not(.hello) { display: none; }
+      .hero { padding: 3rem 1rem 1rem; }
+      h1 { font-size: clamp(3.8rem, 20vw, 5.8rem); }
+      .bio-orbit { min-height: 330px; }
+      .planet { width: 250px; }
+      .satellite.one { right: 0; }
+      .satellite.two { left: 0; }
+      .work { grid-template-columns: 1fr; padding-inline: 1rem; }
+      .card.primary { grid-column: auto; }
+      .footer { align-items: flex-start; flex-direction: column; padding-inline: 1rem; }
+    }
+  </style>
+</head>
+<body data-badge-index="21" data-badge-title="Bubbles Y2K">
+  <main class="page">
+    <span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span><span class="orb c" aria-hidden="true"></span><span class="orb d" aria-hidden="true"></span>
+
+    <header class="topbar">
+      <div class="brand"><span class="bubble-mark" aria-hidden="true"></span><span>Yao Weng</span></div>
+      <nav class="topnav" aria-label="Portfolio links">
+        <a href="https://mindfront.ai/synthgrid">Work</a>
+        <a href="https://github.com/kalmilon">Code</a>
+        <a class="hello" href="mailto:yao.weng25@outlook.com">say hello .°○</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Founding engineer · Cape Town</p>
+        <h1>Serious systems,<br><em>light touch.</em></h1>
+        <p class="lede">Yao Weng builds ambitious AI products from core infrastructure to the interface—and through deployment, approval, and everyday operations.</p>
+        <div class="actions">
+          <a class="button primary" href="https://mindfront.ai/synthgrid">Float into SynthGrid</a>
+          <a class="button" href="https://za.linkedin.com/in/yao-weng-0089a4294">About Yao</a>
+        </div>
+      </div>
+
+      <div class="bio-orbit" aria-label="Yao Weng experience orbit">
+        <div class="planet"><span class="monogram">YW</span></div>
+        <span class="satellite one">AI systems</span>
+        <span class="satellite two">product craft</span>
+        <span class="satellite three">things that ship</span>
+      </div>
+    </section>
+
+    <section class="work" aria-label="Selected work">
+      <article class="card primary">
+        <span class="num">01 · Primary system</span>
+        <h2>SynthGrid</h2>
+        <p>Core platform, product, integrations, human approval, deployment, and operations—built across the full surface at MindFront.</p>
+        <a href="https://mindfront.ai/synthgrid">Explore the system →</a>
+      </article>
+      <article class="card">
+        <span class="num">02 · Game + launch</span>
+        <h2>Fingerbox</h2>
+        <p>A compact, playful product taken all the way to release.</p>
+        <a href="https://store.steampowered.com/app/4148990/Fingerbox/">Open on Steam →</a>
+      </article>
+      <article class="card">
+        <span class="num">03 · Useful things</span>
+        <h2>Small tools</h2>
+        <p>Focused experiments made to dissolve everyday friction.</p>
+        <a href="https://github.com/kalmilon">Browse GitHub →</a>
+      </article>
+    </section>
+
+    <footer class="footer"><span>Cape Town, South Africa · built with care</span><a href="mailto:yao.weng25@outlook.com">yao.weng25@outlook.com</a></footer>
+  </main>
+  <script src="/badge-lab/nav.js" defer></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /proposals/
+Disallow: /badge-lab/
 
 Sitemap: https://yaoweng.me/sitemap.xml

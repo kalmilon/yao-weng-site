@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Yao Weng — Orange Forge</title>
+  <style>
+    :root {
+      --orange: #f05a24;
+      --orange-dark: #b82f0c;
+      --orange-light: #ff8956;
+      --cream: #fff5e8;
+      --white: #fffdf9;
+      --ink: #21140f;
+      --line: #5b210e;
+      --green: #0d8f64;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 320px; background: var(--orange); }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--orange);
+    }
+
+    a { color: inherit; }
+
+    .forge {
+      width: min(1400px, 100%);
+      min-height: 100svh;
+      margin: 0 auto;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      overflow: hidden;
+      border-inline: 1px solid rgba(91,33,14,.45);
+      background: var(--cream);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+      padding: .8rem clamp(1rem, 4vw, 3rem);
+      color: white;
+      background: var(--ink);
+    }
+
+    .brand { display: flex; align-items: center; gap: .75rem; font-weight: 900; letter-spacing: -.03em; }
+
+    .mini-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: var(--orange);
+      background: white;
+      font-size: .7rem;
+      font-weight: 1000;
+      transform: rotate(-6deg);
+    }
+
+    .top-links { display: flex; align-items: center; gap: 1.2rem; }
+    .top-links a { color: #eadfd9; font-size: .74rem; font-weight: 700; text-decoration: none; }
+    .top-links .talk { padding: .55rem .75rem; color: white; background: var(--orange); }
+
+    .repo-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .7rem clamp(1rem, 4vw, 3rem);
+      border-bottom: 1px solid #d3bba9;
+      color: #735b50;
+      background: white;
+      font-size: .72rem;
+    }
+
+    .repo-bar strong { color: var(--orange-dark); }
+    .build-state { display: flex; align-items: center; gap: .45rem; color: var(--green); font-weight: 800; }
+    .build-state::before { content: "✓"; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--green); font-size: .65rem; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      min-height: 460px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(2rem, 7vw, 6.5rem);
+      background: var(--cream);
+    }
+
+    .eyebrow { margin: 0 0 1.1rem; color: var(--orange-dark); font-size: .72rem; font-weight: 900; letter-spacing: .17em; text-transform: uppercase; }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(3.6rem, 7vw, 7.2rem);
+      line-height: .79;
+      letter-spacing: -.09em;
+    }
+
+    h1 span { color: var(--orange); }
+
+    .lede { max-width: 57ch; margin: 1.5rem 0; color: #674c40; font-size: clamp(.92rem, 1.4vw, 1.1rem); line-height: 1.55; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .8rem 1rem;
+      border: 2px solid var(--ink);
+      background: transparent;
+      font-size: .76rem;
+      font-weight: 900;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .button.primary { color: white; background: var(--orange); }
+    .button:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
+    .mark-stage {
+      min-height: 480px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-left: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.08) 25%, transparent 25%) 0 0 / 40px 40px,
+        linear-gradient(315deg, rgba(122,28,0,.10) 25%, transparent 25%) 0 0 / 40px 40px,
+        var(--orange);
+    }
+
+    .mark-stage::before,
+    .mark-stage::after {
+      content: "";
+      position: absolute;
+      width: 72%;
+      height: 80%;
+      border: 3px solid rgba(255,255,255,.24);
+      transform: rotate(45deg);
+    }
+
+    .mark-stage::after { width: 45%; height: 50%; border-color: rgba(81,19,2,.22); transform: rotate(-45deg); }
+
+    .big-mark {
+      position: relative;
+      z-index: 1;
+      color: white;
+      font: 1000 clamp(8rem, 22vw, 18rem)/.68 Arial Black, Arial, sans-serif;
+      letter-spacing: -.23em;
+      text-shadow: 12px 12px 0 var(--orange-dark);
+      transform: translateX(-.08em) skew(-7deg);
+    }
+
+    .mark-label {
+      position: absolute;
+      z-index: 2;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      padding: .5rem .7rem;
+      border: 2px solid white;
+      color: white;
+      font-size: .66rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .work-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; }
+
+    .work {
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.2rem, 3vw, 2.2rem);
+      border-right: 1px solid #d3bba9;
+      background: white;
+    }
+
+    .work:last-child { border-right: 0; }
+    .work.primary { color: white; background: var(--ink); }
+    .work .path { color: var(--orange); font: 700 .67rem/1 monospace; }
+    .work h2 { margin: 1rem 0 .6rem; font-size: clamp(1.6rem, 3.3vw, 3rem); line-height: .95; letter-spacing: -.05em; }
+    .work p { flex: 1; max-width: 48ch; margin: 0 0 1rem; color: #785e51; font-size: .79rem; line-height: 1.55; }
+    .work.primary p { color: #cbbcb5; }
+    .work a { align-self: flex-start; color: var(--orange-dark); font-size: .72rem; font-weight: 900; text-decoration: none; }
+    .work.primary a { color: var(--orange-light); }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .8rem clamp(1rem, 4vw, 3rem);
+      color: white;
+      background: var(--orange-dark);
+      font-size: .67rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; }
+      .mark-stage { min-height: 320px; border-top: 1px solid var(--line); border-left: 0; }
+      .big-mark { font-size: clamp(8rem, 42vw, 14rem); }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .work.primary { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 490px) {
+      .top-links a:not(.talk) { display: none; }
+      .repo-bar span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .hero-copy { padding: 2.5rem 1.2rem; }
+      h1 { font-size: clamp(3.5rem, 18vw, 5.4rem); }
+      .work-grid { grid-template-columns: 1fr; }
+      .work.primary { grid-column: auto; }
+      .work { min-height: 200px; border-right: 0; border-bottom: 1px solid #d3bba9; }
+      .footer span:last-child { display: none; }
+    }
+  </style>
+</head>
+<body data-badge-index="20" data-badge-title="Orange Forge">
+  <main class="forge">
+    <header class="topbar">
+      <div class="brand"><span class="mini-mark">YW</span><span>Yao / Forge</span></div>
+      <nav class="top-links" aria-label="Portfolio links">
+        <a href="https://github.com/kalmilon">Projects</a>
+        <a href="https://za.linkedin.com/in/yao-weng-0089a4294">Profile</a>
+        <a class="talk" href="mailto:yao.weng25@outlook.com">Start a conversation</a>
+      </nav>
+    </header>
+
+    <div class="repo-bar">
+      <span><strong>yao-weng</strong> / things-that-work</span>
+      <span class="build-state">shipping</span>
+    </div>
+
+    <div>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Founding engineer · MindFront · Cape Town</p>
+          <h1>Build the system.<br><span>Ship the result.</span></h1>
+          <p class="lede">Yao works where product, infrastructure, and operations meet—turning ambitious technical ideas into dependable software.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://mindfront.ai/synthgrid">Explore SynthGrid ↗</a>
+            <a class="button" href="https://github.com/kalmilon">View source</a>
+          </div>
+        </div>
+        <div class="mark-stage" aria-label="Geometric YW monogram">
+          <div class="big-mark" aria-hidden="true">YW</div>
+          <span class="mark-label">Built by Yao Weng</span>
+        </div>
+      </section>
+
+      <section class="work-grid" aria-label="Selected work">
+        <article class="work primary">
+          <span class="path">/work/01/synthgrid · primary</span>
+          <h2>One AI system,<br>connected end to end.</h2>
+          <p>Core platform, product, integrations, approval, deployment, and operations—built as a founding engineer at MindFront.</p>
+          <a href="https://mindfront.ai/synthgrid">Open project →</a>
+        </article>
+        <article class="work">
+          <span class="path">/work/02/fingerbox</span>
+          <h2>Game → launch.</h2>
+          <p>Fingerbox covers the playful side of building, polishing, and releasing a complete product.</p>
+          <a href="https://store.steampowered.com/app/4148990/Fingerbox/">Steam page →</a>
+        </article>
+        <article class="work">
+          <span class="path">/work/03/tools</span>
+          <h2>Small, sharp tools.</h2>
+          <p>Compact utilities and experiments with a bias toward usefulness.</p>
+          <a href="https://github.com/kalmilon">Browse GitHub →</a>
+        </article>
+      </section>
+    </div>
+
+    <footer class="footer"><span>© Yao Weng · Cape Town</span><span>Pipeline #021 · all systems useful</span></footer>
+  </main>
+  <script src="/badge-lab/nav.js" defer></script>
+</body>
+</html>

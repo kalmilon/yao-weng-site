@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#1d1e1f">
+    <title>Badge Lab — 21 directions for Yao Weng</title>
+    <style>
+      :root { --ink:#f1e7ca; --muted:#9a998f; --panel:#242526; --line:#3b3c3d; --pink:#e668a0; --blue:#526bff; }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { min-width:320px; margin:0; background:#1d1e1f; color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
+      a { color:inherit; text-decoration:none; }
+      .lab-shell { width:min(calc(100% - 32px),1720px); margin:0 auto; }
+      header { display:grid; grid-template-columns:1.4fr .6fr; min-height:360px; padding:54px 0 46px; align-items:end; gap:40px; border-bottom:1px solid var(--line); }
+      .eyebrow,.count,.card-label,.filters button { font-family:"SFMono-Regular",Consolas,monospace; letter-spacing:.1em; text-transform:uppercase; }
+      .eyebrow { margin:0 0 20px; color:var(--pink); font-size:11px; font-weight:800; }
+      h1 { max-width:10ch; margin:0; font-size:clamp(70px,10vw,160px); letter-spacing:-.075em; line-height:.73; }
+      h1 span { color:var(--pink); }
+      .intro { max-width:560px; margin:0 0 10px; color:#c4c0b4; font-family:Georgia,serif; font-size:clamp(18px,1.6vw,24px); line-height:1.45; }
+      .count { display:block; margin-top:28px; color:var(--muted); font-size:10px; }
+      .filters { display:flex; position:sticky; z-index:30; top:0; padding:14px 0; gap:8px; border-bottom:1px solid var(--line); background:rgba(29,30,31,.94); backdrop-filter:blur(12px); }
+      .filters button { min-height:34px; padding:0 14px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:9px; cursor:pointer; }
+      .filters button[aria-pressed="true"],.filters button:hover { border-color:var(--ink); background:var(--ink); color:#1d1e1f; }
+      .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:34px 0 80px; gap:22px; }
+      .card { position:relative; overflow:hidden; border:1px solid var(--line); background:var(--panel); transition:transform 180ms ease,border-color 180ms ease; }
+      .card:hover { z-index:2; border-color:#817f74; transform:translateY(-5px); }
+      .preview { position:relative; aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid var(--line); background:#111; }
+      .preview iframe { position:absolute; inset:0; width:400%; height:400%; border:0; pointer-events:none; transform:scale(.25); transform-origin:top left; }
+      .card-copy { display:grid; grid-template-columns:1fr auto; min-height:88px; padding:18px; align-items:end; gap:16px; }
+      .card-label { margin:0 0 8px; color:var(--muted); font-size:8px; }
+      .card h2 { margin:0; font-family:Georgia,serif; font-size:clamp(22px,2vw,30px); font-weight:400; letter-spacing:-.035em; }
+      .open { display:grid; width:34px; height:34px; place-items:center; border:1px solid var(--line); font-size:16px; }
+      .card-link { position:absolute; z-index:4; inset:0; }
+      .card-link:focus-visible { outline:3px solid var(--pink); outline-offset:-3px; }
+      .card[data-family="left"] .card-label { color:#c7b3ff; }
+      .card[data-family="middle"] .card-label { color:var(--pink); }
+      .card[data-family="right"] .card-label { color:#7590ff; }
+      .card[hidden] { display:none; }
+      footer { display:flex; min-height:100px; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--line); color:var(--muted); font-family:"SFMono-Regular",Consolas,monospace; font-size:9px; text-transform:uppercase; }
+      footer a { color:var(--ink); }
+      @media (max-width:1000px) { header { grid-template-columns:1fr; min-height:440px; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+      @media (max-width:620px) { .lab-shell { width:min(calc(100% - 20px),1720px); } header { min-height:400px; padding-top:42px; } h1 { font-size:76px; } .filters { overflow-x:auto; } .filters button { flex:0 0 auto; } .grid { grid-template-columns:1fr; gap:15px; } .card-copy { min-height:80px; } footer { align-items:flex-start; flex-direction:column; justify-content:center; } }
+      @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card { transition:none; } }
+    </style>
+  </head>
+  <body>
+    <div class="lab-shell">
+      <header>
+        <div>
+          <p class="eyebrow">Private design study / Yao Weng</p>
+          <h1>Badge<br><span>Lab.</span></h1>
+        </div>
+        <div>
+          <p class="intro">Twenty-one versions of the same portfolio, each translated through one visual language from the reference sheet. Same evidence. Completely different signal.</p>
+          <span class="count">21 coded mockups · image-free · use ← → to review</span>
+        </div>
+      </header>
+
+      <nav class="filters" aria-label="Filter design families">
+        <button type="button" data-filter="all" aria-pressed="true">All 21</button>
+        <button type="button" data-filter="left" aria-pressed="false">Pixel + small web</button>
+        <button type="button" data-filter="middle" aria-pressed="false">Human + experimental</button>
+        <button type="button" data-filter="right" aria-pressed="false">Browser + Y2K</button>
+      </nav>
+
+      <main class="grid">
+        <article class="card" data-family="left"><div class="preview"><iframe src="/badge-lab/pixel-dither/" title="Pixel Dither preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">01 / Dither-tech</p><h2>Pixel Dither</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/pixel-dither/" aria-label="Open Pixel Dither"></a></article>
+        <article class="card" data-family="left"><div class="preview"><iframe src="/badge-lab/lavender-helper/" title="Lavender Helper preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">02 / Pixel helper</p><h2>Lavender Helper</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/lavender-helper/" aria-label="Open Lavender Helper"></a></article>
+        <article class="card" data-family="left"><div class="preview"><iframe src="/badge-lab/people-pledge/" title="People-First Poster preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">03 / Stark pledge</p><h2>People-First Poster</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/people-pledge/" aria-label="Open People-First Poster"></a></article>
+        <article class="card" data-family="left"><div class="preview"><iframe src="/badge-lab/pastel-pixel/" title="Pastel Pixel preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">04 / Civic pastel</p><h2>Pastel Pixel</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/pastel-pixel/" aria-label="Open Pastel Pixel"></a></article>
+        <article class="card" data-family="left"><div class="preview"><iframe src="/badge-lab/thirtytwo-bit-cafe/" title="32-Bit Cafe preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">05 / Cozy café</p><h2>32-Bit Café</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/thirtytwo-bit-cafe/" aria-label="Open 32-Bit Café"></a></article>
+        <article class="card" data-family="left"><div class="preview"><iframe src="/badge-lab/small-web-spacecraft/" title="Small-Web Spacecraft preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">06 / Pixel velocity</p><h2>Small-Web Spacecraft</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/small-web-spacecraft/" aria-label="Open Small-Web Spacecraft"></a></article>
+        <article class="card" data-family="left"><div class="preview"><iframe src="/badge-lab/cookie-free-stamp/" title="No-Nonsense Stamp preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">07 / Certification</p><h2>No-Nonsense Stamp</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/cookie-free-stamp/" aria-label="Open No-Nonsense Stamp"></a></article>
+
+        <article class="card" data-family="middle"><div class="preview"><iframe src="/badge-lab/bubblegum-heart/" title="Bubblegum Heart preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">08 / Personal web</p><h2>Bubblegum Heart</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/bubblegum-heart/" aria-label="Open Bubblegum Heart"></a></article>
+        <article class="card" data-family="middle"><div class="preview"><iframe src="/badge-lab/made-by-human/" title="Made by Human preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">09 / Humanist product</p><h2>Made by Human</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/made-by-human/" aria-label="Open Made by Human"></a></article>
+        <article class="card" data-family="middle"><div class="preview"><iframe src="/badge-lab/activist-broadsheet/" title="Human-First Broadsheet preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">10 / Human-first</p><h2>Human-First Broadsheet</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/activist-broadsheet/" aria-label="Open Human-First Broadsheet"></a></article>
+        <article class="card" data-family="middle"><div class="preview"><iframe src="/badge-lab/binary-card/" title="Binary Archive preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">11 / Data archive</p><h2>Binary Archive</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/binary-card/" aria-label="Open Binary Archive"></a></article>
+        <article class="card" data-family="middle"><div class="preview"><iframe src="/badge-lab/glitch-collage/" title="Glitch Collage preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">12 / Art-web</p><h2>Glitch Collage</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/glitch-collage/" aria-label="Open Glitch Collage"></a></article>
+        <article class="card" data-family="middle"><div class="preview"><iframe src="/badge-lab/melonland-dream/" title="Starfield Dream preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">13 / Dream web</p><h2>Starfield Dream</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/melonland-dream/" aria-label="Open Starfield Dream"></a></article>
+        <article class="card" data-family="middle"><div class="preview"><iframe src="/badge-lab/cartoon-society/" title="Cartoon Society preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">14 / Friendly club</p><h2>Cartoon Society</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/cartoon-society/" aria-label="Open Cartoon Society"></a></article>
+
+        <article class="card" data-family="right"><div class="preview"><iframe src="/badge-lab/browser-window/" title="Browser Window preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">15 / Browser chrome</p><h2>Browser Window</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/browser-window/" aria-label="Open Browser Window"></a></article>
+        <article class="card" data-family="right"><div class="preview"><iframe src="/badge-lab/mascot-social/" title="Mascot Social preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">16 / Mascot social</p><h2>Mascot Social</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/mascot-social/" aria-label="Open Mascot Social"></a></article>
+        <article class="card" data-family="right"><div class="preview"><iframe src="/badge-lab/urltown-purple/" title="Purple Directory preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">17 / Pixel directory</p><h2>Purple Directory</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/urltown-purple/" aria-label="Open Purple Directory"></a></article>
+        <article class="card" data-family="right"><div class="preview"><iframe src="/badge-lab/guestbook-95/" title="Guestbook 95 preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">18 / Desktop UI</p><h2>Guestbook 95</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/guestbook-95/" aria-label="Open Guestbook 95"></a></article>
+        <article class="card" data-family="right"><div class="preview"><iframe src="/badge-lab/pixel-botanical/" title="Pixel Botanical preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">19 / Digital garden</p><h2>Pixel Botanical</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/pixel-botanical/" aria-label="Open Pixel Botanical"></a></article>
+        <article class="card" data-family="right"><div class="preview"><iframe src="/badge-lab/orange-forge/" title="Orange Forge preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">20 / Open-source forge</p><h2>Orange Forge</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/orange-forge/" aria-label="Open Orange Forge"></a></article>
+        <article class="card" data-family="right"><div class="preview"><iframe src="/badge-lab/bubbles-y2k/" title="Bubbles Y2K preview" loading="lazy" tabindex="-1"></iframe></div><div class="card-copy"><div><p class="card-label">21 / Soft Y2K</p><h2>Bubbles Y2K</h2></div><span class="open">↗</span></div><a class="card-link" href="/badge-lab/bubbles-y2k/" aria-label="Open Bubbles Y2K"></a></article>
+      </main>
+
+      <footer><span>Private · noindex · yaoweng.me design study</span><a href="/">Return to current site ↗</a></footer>
+    </div>
+
+    <script>
+      const buttons = document.querySelectorAll('[data-filter]');
+      const cards = document.querySelectorAll('.card');
+      buttons.forEach((button) => button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.family !== filter; });
+      }));
+    </script>
+  </body>
+</html>

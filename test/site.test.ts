@@ -22,6 +22,8 @@ test('build contains the required static-site files', async () => {
     '404.html',
     'assets/styles.css',
     'assets/main.js',
+    'badge-lab/index.html',
+    'badge-lab/nav.js',
     '554c3d74924b4cea86066a08cf075b06.txt',
     'favicon.svg',
     'robots.txt',
@@ -105,6 +107,25 @@ test('design lab contains ten proposals and three complete essays', async () => 
   }
 });
 
+test('badge lab contains 21 private, image-free coded mockups', async () => {
+  const gallery = await Bun.file(`${outputDir}/badge-lab/index.html`).text();
+  const slugs = [...gallery.matchAll(/href="\/badge-lab\/([^/]+)\/"/g)].map((match) => match[1]);
+  const uniqueSlugs = [...new Set(slugs)];
+
+  expect(uniqueSlugs).toHaveLength(21);
+  expect(gallery).toContain('name="robots" content="noindex, nofollow"');
+
+  for (const [index, slug] of uniqueSlugs.entries()) {
+    const mockup = Bun.file(`${outputDir}/badge-lab/${slug}/index.html`);
+    expect(await mockup.exists(), `${slug} mockup should exist`).toBe(true);
+    const html = await mockup.text();
+    expect(html).toContain('name="robots" content="noindex, nofollow"');
+    expect(html).toContain(`data-badge-index="${index + 1}"`);
+    expect(html).toContain('src="/badge-lab/nav.js"');
+    expect(html).not.toContain('<img');
+  }
+});
+
 test('the compact Signal Editorial page is the production homepage', async () => {
   const html = await Bun.file(`${outputDir}/index.html`).text();
   expect(html).toContain('class="one-page"');
@@ -171,7 +192,9 @@ test('sitemap and crawler policy expose only canonical public pages', async () =
   expect(new Set(urls).size).toBe(urls.length);
   expect(sitemap).not.toContain('www.yaoweng.me');
   expect(sitemap).not.toContain('/proposals/');
+  expect(sitemap).not.toContain('/badge-lab/');
   expect(robots).toContain('Disallow: /proposals/');
+  expect(robots).toContain('Disallow: /badge-lab/');
   expect(robots).toContain('Sitemap: https://yaoweng.me/sitemap.xml');
 });
 
